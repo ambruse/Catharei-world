@@ -39,6 +39,36 @@ document.addEventListener('DOMContentLoaded', () => {
 }, { once: true });
 // END COMMERCE ANALYTICS
 
+// BEGIN CONTACT ANALYTICS
+// Fixed business destinations only: never send link text, URLs or customer data.
+(() => {
+  if (window.cathareiContactTrackingInstalled) return;
+  window.cathareiContactTrackingInstalled = true;
+  const destinations = new Map([
+    ['tel:+97450942255', ['click_to_call', 'branch_id', 'salwa-road']],
+    ['tel:+97440075555', ['click_to_call', 'branch_id', 'al-wakrah']],
+    ['tel:+97455392255', ['click_to_call', 'branch_id', 'al-kharaitiyat']],
+    ['https://maps.app.goo.gl/JrVdhNaCqzmBcGeZ8', ['get_directions', 'branch_id', 'salwa-road']],
+    ['https://maps.app.goo.gl/ahWNVCNotAK1U8L78', ['get_directions', 'branch_id', 'al-wakrah']],
+    ['https://maps.app.goo.gl/Ecc9mMtrrMRQBNmL8', ['get_directions', 'branch_id', 'al-kharaitiyat']],
+    ['https://www.talabat.com/qatar/catharei-bakery-and-sweets', ['delivery_partner_click', 'partner', 'talabat']],
+    ['https://snoonu.com/restaurants/catharei-bakery-and-sweets', ['delivery_partner_click', 'partner', 'snoonu']],
+    ['https://www.gorafeeq.com/en/home/restaurants/catharei-bakery-1170', ['delivery_partner_click', 'partner', 'rafeeq']]
+  ]);
+  document.addEventListener('click', event => {
+    try {
+      if (event.defaultPrevented || !['catharei.com', 'www.catharei.com'].includes(window.location.hostname) ||
+          typeof window.gtag !== 'function' || window['ga-disable-G-RYKLR11ZQT']) return;
+      const anchor = event.target?.closest?.('a[href]');
+      const destination = destinations.get(anchor?.getAttribute('href'));
+      if (!destination) return;
+      const [name, key, value] = destination;
+      window.gtag('event', name, { send_to: 'G-RYKLR11ZQT', [key]: value });
+    } catch (_) { /* Optional measurement must never interrupt navigation. */ }
+  });
+})();
+// END CONTACT ANALYTICS
+
 // Data structure for translations
 const translations = {
   en: {
@@ -76,17 +106,17 @@ const translations = {
     "home.exploreTitle": "Made for every kind of craving.",
     "home.exploreText": "From crisp savouries to intricate Arabic sweets and cakes designed around your celebration.",
     "home.customTitle": "A cake that belongs only to your celebration.",
-    "home.customText": "Plan dessert catering with CATHAREi for weddings, family gatherings and business events. Contact us to discuss sweets, gift boxes, quantities and collection or delivery arrangements.",
+    "home.customText": "Choose a cake from the current menu, or contact a branch with your occasion, guest count and preferred date to discuss a custom order.",
     "home.heroEyebrow": "Doha · Al Wakrah · Al Kharaitiyat",
     "home.heroLineOne": "Arabic Sweets &",
     "home.heroLineTwo": "Cakes in Qatar",
-    "home.heroLead": "Traditional Arabic sweets, contemporary cakes and generous gifting—handcrafted in Qatar for the moments worth remembering.",
+    "home.heroLead": "CATHAREi Bakery & Sweets brings together Arabic sweets, cakes and savouries in Qatar for family gatherings, gifts and celebrations.",
     "home.exploreMenu": "Explore the menu",
     "home.visitBoutique": "Visit a boutique",
     "home.heroNote": "Made daily. Shared generously.",
     "home.trustLabel": "A Qatar tradition, made contemporary",
     "home.branches": "Boutiques across Qatar",
-    "home.luqaimat": "Days of fresh luqaimat",
+    "home.luqaimat": "Menu languages",
     "home.occasions": "Reasons to celebrate",
     "home.introEyebrow": "The CATHAREi way",
     "home.introLineOne": "Rooted in tradition.",
@@ -95,7 +125,7 @@ const translations = {
     "home.craftEyebrow": "The art of hospitality",
     "home.craftTitle": "A beautiful table begins with a generous gesture.",
     "home.craftText": "Our collections bring together delicate layers, roasted nuts and balanced sweetness—presented with the precision every gathering deserves.",
-    "home.craftPointOne": "Hand-finished daily",
+    "home.craftPointOne": "Explore the current menu",
     "home.craftPointTwo": "Curated for gifting",
     "home.craftPointThree": "Made for every occasion",
     "home.collectionEyebrow": "The collection",
@@ -123,12 +153,12 @@ const translations = {
     "product.11": "Meat Samosa",
     "product.12": "Zaatar Mini Pizza",
     "faq.title": "Frequently Asked Questions",
-    "faq.q1": "Do you offer in Doha delivery?",
-    "faq.a1": "Yes, we offer delivery across Doha city.",
+    "faq.q1": "Can I arrange delivery in Doha?",
+    "faq.a1": "Contact your nearest branch or check a delivery partner for coverage, fees and timing at your address.",
     "faq.q2": "Can I order cakes online?",
-    "faq.a2": "Absolutely! You can customize and order directly through our website.",
+    "faq.a2": "Browse available cakes and prices, choose the required size where offered, and add your selection to the cart.",
     "faq.q3": "Do you make custom cakes?",
-    "faq.a3": "Yes, we specialize in custom cakes for any occasion.",
+    "faq.a3": "Contact a branch with your preferred design, date and guest count. Confirm the available options and preparation time before ordering.",
     "footer.rights": "Copyright © 2026 CATHAREi. All rights reserved.",
     "footer.about": "The finest selection of traditional Arabic sweets, oriental pastries, and modern custom cakes in Doha.",
     "footer.links": "Links",
@@ -198,7 +228,7 @@ const translations = {
     "stores.wakrah": "Catharei Bakery - Al Wakrah",
     "stores.wakrahAddress": "720, Al Wakrah, Qatar",
     "stores.kharaitiyat": "Catharei Bakery - Al Kharaitiyat",
-    "stores.kharaitiyatAddress": "Al Kharaitiyat Commercial Street, Zone 71, Al Kharaitiyat, Qatar",
+    "stores.kharaitiyatAddress": "Al Kharaitiyat, Qatar",
     "brand.name": "CATHAREi",
     "brand.sub": "كاثاري",
   },
@@ -237,17 +267,17 @@ const translations = {
     "home.exploreTitle": "لكل رغبة مذاقها.",
     "home.exploreText": "من الموالح المقرمشة إلى الحلويات العربية المتقنة والكيك المصمم لاحتفالك.",
     "home.customTitle": "كيكة تنتمي إلى احتفالك وحده.",
-    "home.customText": "اجعل الاحتفال مميزاً. أعطنا المخطط لما تحتاجه الكعكة لتعكسه ودعنا نجعل حلمك حقيقة.",
+    "home.customText": "اختر كيكاً من القائمة الحالية، أو تواصل مع الفرع وحدد المناسبة وعدد الضيوف والموعد المطلوب لمناقشة طلب مخصص.",
     "home.heroEyebrow": "الدوحة · الوكرة · الخريطيات",
     "home.heroLineOne": "حلويات عربية وكيك",
     "home.heroLineTwo": "في قطر",
-    "home.heroLead": "حلويات عربية أصيلة وكيك معاصر وهدايا سخية، نصنعها في قطر للحظات التي تستحق أن تُحفظ في الذاكرة.",
+    "home.heroLead": "كاثاري للمخبوزات والحلويات يقدم الحلويات العربية والكيك والموالح في قطر للجمعات العائلية والهدايا والمناسبات.",
     "home.exploreMenu": "استكشف القائمة",
     "home.visitBoutique": "زر أحد فروعنا",
     "home.heroNote": "نصنعها يومياً ونقدمها بسخاء.",
     "home.trustLabel": "تقاليد قطرية بروح معاصرة",
     "home.branches": "فروع في أنحاء قطر",
-    "home.luqaimat": "أيام من اللقيمات الطازجة",
+    "home.luqaimat": "لغتان للقائمة",
     "home.occasions": "أسباب لا تنتهي للاحتفال",
     "home.introEyebrow": "أسلوب كاثاري",
     "home.introLineOne": "جذور أصيلة.",
@@ -256,7 +286,7 @@ const translations = {
     "home.craftEyebrow": "فن الضيافة",
     "home.craftTitle": "كل مائدة جميلة تبدأ بلفتة كريمة.",
     "home.craftText": "تجمع تشكيلاتنا بين الطبقات الرقيقة والمكسرات المحمصة والحلاوة المتوازنة، بتقديم يليق بكل لقاء.",
-    "home.craftPointOne": "لمسات نهائية يومية",
+    "home.craftPointOne": "تصفح القائمة الحالية",
     "home.craftPointTwo": "مختارة بعناية للهدايا",
     "home.craftPointThree": "مصنوعة لكل مناسبة",
     "home.collectionEyebrow": "التشكيلة",
@@ -284,12 +314,12 @@ const translations = {
     "product.11": "سمبوسة لحم",
     "product.12": "ميني بيتزا زعتر",
     "faq.title": "الأسئلة الشائعة",
-    "faq.q1": "هل تقدمون خدمة التوصيل في الدوحة؟",
-    "faq.a1": "نعم، نقدم خدمة التوصيل في جميع أنحاء مدينة الدوحة.",
+    "faq.q1": "هل يمكنني طلب التوصيل في الدوحة؟",
+    "faq.a1": "تواصل مع أقرب فرع أو تحقق من تطبيق التوصيل لتأكيد التغطية والرسوم والوقت لعنوانك.",
     "faq.q2": "هل يمكنني طلب الكعك عبر الإنترنت؟",
-    "faq.a2": "بالتأكيد! يمكنك تخصيص وطلب كعكتك مباشرة عبر موقعنا.",
+    "faq.a2": "تصفح الكيك والأسعار المتاحة، واختر الحجم إن توفر، ثم أضف اختيارك إلى السلة.",
     "faq.q3": "هل تصنعون كعكات مخصصة؟",
-    "faq.a3": "نعم، نحن متخصصون في الكعك المخصص لأي مناسبة.",
+    "faq.a3": "تواصل مع الفرع بالتصميم المطلوب والموعد وعدد الضيوف، وأكد الخيارات المتاحة ووقت التحضير قبل الطلب.",
     "footer.rights": "حقوق النشر © 2026 CATHAREi. جميع الحقوق محفوظة.",
     "footer.about": "أرقى تشكيلة من الحلويات العربية التقليدية والمعجنات الشرقية والكعك المخصص الحديث في الدوحة.",
     "footer.links": "روابط",
@@ -359,7 +389,7 @@ const translations = {
     "stores.wakrah": "مخبز كاثاري - الوكرة",
     "stores.wakrahAddress": "720، الوكرة، قطر",
     "stores.kharaitiyat": "مخبز كاثاري - الخريطيات",
-    "stores.kharaitiyatAddress": "شارع الخريطيات التجاري، منطقة 71، الخريطيات، قطر",
+    "stores.kharaitiyatAddress": "الخريطيات، قطر",
     "brand.name": "كاثاري",
     "brand.sub": "",
   }
@@ -367,10 +397,14 @@ const translations = {
 
 const urlParams = new URLSearchParams(window.location.search);
 const langParam = urlParams.get('lang');
+// Menu URLs represent real server-rendered translations. A saved preference
+// must not change the language of their canonical content after hydration.
+const isLocalizedMenu = window.location.pathname === '/menu.html';
 if (langParam === 'en' || langParam === 'ar') {
   localStorage.setItem('catharei-lang', langParam);
 }
-let currentLang = localStorage.getItem('catharei-lang') === 'ar' ? 'ar' : 'en';
+let currentLang = isLocalizedMenu ? (langParam === 'ar' ? 'ar' : 'en') :
+  (localStorage.getItem('catharei-lang') === 'ar' ? 'ar' : 'en');
 let cartItems = JSON.parse(localStorage.getItem('catharei-cart-data') || '[]');
 // Fallback array for empty cart scenario
 
@@ -389,18 +423,22 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Render based on what page we are on
   const grid = document.getElementById('product-grid');
+  let homepageProducts;
   if(grid) {
     const category = grid.getAttribute('data-category');
     const isFeatured = grid.getAttribute('data-type') === 'featured';
 
     try {
-      grid.innerHTML = Array(4).fill('<div class="product-card skeleton" style="height:350px; border-color:transparent;"></div>').join('');
+      const existingProducts = grid.querySelector('.menu-item');
+      if (!existingProducts) grid.innerHTML = Array(4).fill('<div class="product-card skeleton" style="height:350px; border-color:transparent;"></div>').join('');
 
       let url = '/api/products';
       if (category) url += `?category=${encodeURIComponent(category)}`;
 
       const response = await fetch(url);
+      if (!response.ok) throw new Error('Catalogue request failed');
       const products = await response.json();
+      if (!category) homepageProducts = products.slice();
 
       if (isFeatured) {
         const featuredProducts = products
@@ -416,12 +454,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     } catch (err) {
       console.error("Failed to load products:", err);
-      grid.innerHTML = `<p style='text-align:center;width:100%;grid-column:1/-1;color:#999;'>Products are temporarily unavailable. Please refresh the page or contact your nearest branch.</p>`;
+      if (!grid.querySelector('.menu-item')) grid.innerHTML = `<p style='text-align:center;width:100%;grid-column:1/-1;color:#999;'>Products are temporarily unavailable. Please refresh the page or contact your nearest branch.</p>`;
     }
   }
 
   applyTranslations();
-  syncCategoryCircleImages();
+  syncCategoryCircleImages(homepageProducts);
   initCakeAnimation();
 
 
@@ -813,13 +851,17 @@ function setupEventListeners() {
   }
 }
 
-async function syncCategoryCircleImages() {
+async function syncCategoryCircleImages(existingProducts) {
   const circles = document.querySelectorAll('.category-circle-item');
   if (circles.length === 0) return;
 
   try {
-    const res = await fetch('/api/products');
-    const products = await res.json();
+    let products = existingProducts;
+    if (!products) {
+      const res = await fetch('/api/products');
+      if (!res.ok) return;
+      products = await res.json();
+    }
 
     circles.forEach(circle => {
       const categoryId = circle.getAttribute('data-category');
@@ -835,7 +877,12 @@ async function syncCategoryCircleImages() {
         if (!imgSrc.startsWith('http') && !imgSrc.startsWith('/') && !imgSrc.startsWith('data:')) {
           imgSrc = '/' + imgSrc;
         }
-        img.src = imgSrc;
+        if (new URL(imgSrc, window.location.href).href !== img.src) {
+          // A changed CMS image must not retain candidates for the previous photo.
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+          img.src = imgSrc;
+        }
       }
     });
   } catch (err) {
@@ -1238,7 +1285,7 @@ async function initShowcaseSection() {
             ${videoSrc ? `
               <video class="showcase-video"
                      src="${videoSrc}"
-                     preload="metadata"
+                     preload="none"
                      poster="${posterSrc || '/images/background/hero_spread.webp'}"
                      muted
                      playsinline
@@ -1541,6 +1588,7 @@ function showToast(message, type = 'success', duration = type === 'success' ? 70
 }
 
 window.setLanguage = function(langCode) {
+  if (!['en', 'ar'].includes(langCode)) return;
   if(langCode === currentLang) return;
   const urlParams = new URLSearchParams(window.location.search);
   urlParams.set('lang', langCode);

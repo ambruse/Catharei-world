@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-11-16T12:08:55.016Z",
+  "mode": "http",
+  "baseUrl": "https://www.catharei.com",
+  "pages": 0,
+  "status": "incomplete",
+  "findings": [
+    {
+      "url": "/robots.txt",
+      "code": "fetch-failed",
+      "detail": "TypeError"
+    },
+    {
+      "url": "/sitemap.xml",
+      "code": "fetch-failed",
+      "detail": "TypeError"
+    },
+    {
+      "url": "/__seo-audit-missing-page__",
+      "code": "fetch-failed",
+      "detail": "TypeError"
+    }
+  ],
+  "passed": false,
+  "limitations": [
+    "No JavaScript rendering or interaction checks",
+    "No Search Console indexing or Google rich-result validation",
+    "No field performance measurements",
+    "A failed fetch does not establish a defect in the remote response or its contents",
+    "Existing independent route tests cover legacy redirect mappings"
+  ]
+}

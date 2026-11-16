@@ -1,0 +1,308 @@
+{
+  "date": "2026-11-16",
+  "scope": "Local source templates and actual catalogue handlers with read-only local products; article metadata plus source body. Not a network crawl.",
+  "content_urls": 35,
+  "internal_anchor_occurrences": 1303,
+  "unresolved_source_destinations": [],
+  "legacy_redirect_links": [],
+  "schema": {
+    "format_version": 1,
+    "evidence_level": "supplied_jsonld_and_optional_fact_ledger",
+    "json_syntax": "passed",
+    "observed_types": [
+      "AboutPage",
+      "Bakery",
+      "Blog",
+      "BlogPosting",
+      "Brand",
+      "BreadcrumbList",
+      "City",
+      "CollectionPage",
+      "ContactPage",
+      "Country",
+      "EntryPoint",
+      "GeoCoordinates",
+      "ImageObject",
+      "ItemList",
+      "ListItem",
+      "Offer",
+      "Organization",
+      "PostalAddress",
+      "Product",
+      "SearchAction",
+      "Service",
+      "WebPage",
+      "WebSite"
+    ],
+    "findings": [],
+    "visible_fact_checks": [],
+    "content_agreement": "unverified",
+    "limitations": [
+      "No schema.org vocabulary or current Google eligibility validation is performed",
+      "Supplied fact locators are not independently fetched or authenticated",
+      "Unchecked fields and genuine review provenance remain unverified",
+      "Passing syntax or checked facts does not guarantee a rich result"
+    ]
+  },
+  "sitemap": {
+    "format_version": 1,
+    "kind": "urlset",
+    "observed_root_tag": "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset",
+    "entry_count": 32,
+    "uncompressed_bytes": 2345,
+    "locations": [
+      "https://www.catharei.com/about.html",
+      "https://www.catharei.com/blog",
+      "https://www.catharei.com/catering.html",
+      "https://www.catharei.com/contact.html",
+      "https://www.catharei.com/corporate-gifting.html",
+      "https://www.catharei.com/delivery.html",
+      "https://www.catharei.com/faq.html",
+      "https://www.catharei.com/",
+      "https://www.catharei.com/menu.html",
+      "https://www.catharei.com/privacy.html",
+      "https://www.catharei.com/ramadan-eid.html",
+      "https://www.catharei.com/terms.html",
+      "https://www.catharei.com/locations/al-aziziya.html",
+      "https://www.catharei.com/locations/al-kharaitiyat.html",
+      "https://www.catharei.com/locations/al-wakrah.html",
+      "https://www.catharei.com/navigation/cakes.html",
+      "https://www.catharei.com/navigation/Arabic_sweets.html",
+      "https://www.catharei.com/navigation/savories.html",
+      "https://www.catharei.com/blog/history-of-luqaimat",
+      "https://www.catharei.com/blog/best-arabic-sweets-gifting",
+      "https://www.catharei.com/baklava-qatar.html",
+      "https://www.catharei.com/menu.html?lang=ar",
+      "https://www.catharei.com/menu/cake-crunchy-choclate-17",
+      "https://www.catharei.com/menu/mini-sandwich-20",
+      "https://www.catharei.com/menu/variant-test-cake-36",
+      "https://www.catharei.com/menu/variant-test-cake-37",
+      "https://www.catharei.com/menu/hot-cheese-kunafa-38",
+      "https://www.catharei.com/menu/pistachio-baklava-1kg-box-39",
+      "https://www.catharei.com/menu/date-maamoul-12-pcs-40",
+      "https://www.catharei.com/menu/basbousa-slice-41",
+      "https://www.catharei.com/menu/zaatar-manakeesh-42",
+      "https://www.catharei.com/menu/spinach-fatayer-dozen-43"
+    ],
+    "hosts": [
+      "www.catharei.com"
+    ],
+    "invalid_location_rows": [],
+    "invalid_namespace_rows": [],
+    "duplicate_locations": [],
+    "invalid_lastmod_rows": [],
+    "destination_status": null,
+    "children_fetched": false,
+    "findings": [],
+    "limitations": [
+      "No destination requests",
+      "No canonical or indexing checks",
+      "Index children and extension-specific requirements not validated"
+    ]
+  },
+  "tests": {
+    "available_passed": 29,
+    "full_suite_total": 47,
+    "full_suite_passed": 29,
+    "full_suite_blocked_by_listen_EPERM": 17,
+    "full_suite_skipped": 1
+  },
+  "known_audit_failure": "Duplicate title for local Variant Test Cake records 36 and 37",
+  "production_validation": "NOT VERIFIED",
+  "google_url_inspection": "NOT VERIFIED",
+  "google_rich_results_test": "NOT VERIFIED",
+  "phase_7_10": {
+    "date": "2026-11-16",
+    "tests": {
+      "available_passed": 35,
+      "full_suite_total": 53,
+      "full_suite_passed": 35,
+      "full_suite_blocked_by_listen_EPERM": 17,
+      "full_suite_skipped": 1
+    },
+    "source_link_graph": {
+      "indexable_routes": 32,
+      "orphaned_indexable_routes": 0,
+      "unresolved_destinations": 0,
+      "maximum_homepage_depth": 2
+    },
+    "asset_bytes": {
+      "original_total": 943046,
+      "640_pixel_candidate_total": 120798,
+      "960_pixel_candidate_total": 205926,
+      "originals": 5,
+      "generated_variants": 10,
+      "boundary": "On-disk candidate file sizes. Not network transfer or Core Web Vitals results."
+    },
+    "field_core_web_vitals": "NOT VERIFIED",
+    "google_business_profile": "NOT VERIFIED",
+    "production_deployment": false
+  },
+  "phase_11_14": {
+    "date": "2026-11-16",
+    "implemented": [
+      "Menu URL language overrides saved preference",
+      "Language switch values restricted to en/ar",
+      "Idempotent branch call/map and delivery partner click events with fixed labels",
+      "Optional discovery links to existing Arabic menu and branches"
+    ],
+    "tests": {
+      "available_passed": 40,
+      "full_suite_total": 58,
+      "full_suite_passed": 40,
+      "full_suite_blocked_by_listen_EPERM": 17,
+      "full_suite_skipped": 1
+    },
+    "syntax_check": "script.js passed",
+    "whitespace_check": "git diff --check passed (existing CRLF conversion warnings only)",
+    "audit": {
+      "pages": 35,
+      "failures": [
+        "/menu/variant-test-cake-37 duplicate title"
+      ],
+      "cause": "Existing products 36 and 37 share a title; catalogue untouched"
+    },
+    "ga4_receipt": "NOT VERIFIED",
+    "gsc_live_account": "NOT VERIFIED",
+    "ai_citations": "NOT VERIFIED",
+    "production_deployment": false
+  },
+  "phase_15_18": {
+    "date": "2026-11-16",
+    "tests": {
+      "offline_passed": 51,
+      "full_total": 69,
+      "full_passed": 51,
+      "full_failed_socket_setup": 17,
+      "full_skipped": 1,
+      "new_audit_regression_tests": 11
+    },
+    "syntax_checks": {
+      "total": 12,
+      "passed": 12
+    },
+    "source_audit": {
+      "pages": 35,
+      "sitemap": {
+        "status": 200,
+        "urls": 32
+      },
+      "linkGraph": {
+        "indexable": 32,
+        "orphans": 0,
+        "unresolved": 0
+      },
+      "failures": [
+        "/menu/variant-test-cake-37 [duplicate-title] Same title as /menu/variant-test-cake-36"
+      ],
+      "warnings": [
+        {
+          "url": "/menu/variant-test-cake-36",
+          "code": "placeholder-image",
+          "detail": "Catalogue uses a placeholder social image; confirm actual production asset",
+          "severity": "warning"
+        },
+        {
+          "url": "/menu/hot-cheese-kunafa-38",
+          "code": "placeholder-image",
+          "detail": "Catalogue uses a placeholder social image; confirm actual production asset",
+          "severity": "warning"
+        },
+        {
+          "url": "/menu/pistachio-baklava-1kg-box-39",
+          "code": "placeholder-image",
+          "detail": "Catalogue uses a placeholder social image; confirm actual production asset",
+          "severity": "warning"
+        },
+        {
+          "url": "/menu/date-maamoul-12-pcs-40",
+          "code": "placeholder-image",
+          "detail": "Catalogue uses a placeholder social image; confirm actual production asset",
+          "severity": "warning"
+        },
+        {
+          "url": "/menu/basbousa-slice-41",
+          "code": "placeholder-image",
+          "detail": "Catalogue uses a placeholder social image; confirm actual production asset",
+          "severity": "warning"
+        },
+        {
+          "url": "/menu/zaatar-manakeesh-42",
+          "code": "placeholder-image",
+          "detail": "Catalogue uses a placeholder social image; confirm actual production asset",
+          "severity": "warning"
+        },
+        {
+          "url": "/menu/spinach-fatayer-dozen-43",
+          "code": "placeholder-image",
+          "detail": "Catalogue uses a placeholder social image; confirm actual production asset",
+          "severity": "warning"
+        }
+      ]
+    },
+    "gate_passed": false,
+    "whitespace_check": "Passed; existing CRLF conversion warnings only",
+    "documentation_links": "FINAL-REPORT.md, README.md, MAINTENANCE.md: no missing relative targets",
+    "http_audit": "Implemented and tested with injected responses; actual network run NOT VERIFIED",
+    "production_build": "Not applicable: Express runtime; no compile/build script",
+    "lint_typescript": "No configured lint or TypeScript scripts",
+    "google_indexing_rich_results": "NOT VERIFIED",
+    "field_core_web_vitals": "NOT VERIFIED",
+    "browser_acceptance": "Blocked by local socket permissions; not verified",
+    "scheduled_monitoring": false,
+    "production_deployment": false
+  },
+  "final_recheck": {
+    "date": "2026-11-16",
+    "offline_tests_passed": 54,
+    "full_suite": {
+      "total": 72,
+      "passed": 54,
+      "failed_socket_setup": 17,
+      "skipped": 1
+    },
+    "syntax_passed": 12,
+    "source_pages": 35,
+    "sitemap": {
+      "status": 200,
+      "urls": 32
+    },
+    "source_failures": [
+      "/menu/variant-test-cake-37 [duplicate-title] Same title as /menu/variant-test-cake-36"
+    ],
+    "visible_placeholder_page_warnings": 16,
+    "placeholder_product_records": 7,
+    "product_images": "Known placeholders omitted from Product markup; real photos retained; brand logo used only as social fallback",
+    "live_http": {
+      "status": "incomplete",
+      "pages": 0,
+      "findings": [
+        {
+          "url": "/robots.txt",
+          "code": "fetch-failed",
+          "detail": "TypeError"
+        },
+        {
+          "url": "/sitemap.xml",
+          "code": "fetch-failed",
+          "detail": "TypeError"
+        },
+        {
+          "url": "/__seo-audit-missing-page__",
+          "code": "fetch-failed",
+          "detail": "TypeError"
+        }
+      ]
+    },
+    "public_text_retrieval": {
+      "urls": [
+        "https://www.catharei.com/",
+        "https://www.catharei.com/menu.html"
+      ],
+      "observation": "Retrieved content retains older general-menu product CTAs; live catalogue differs from local snapshot",
+      "scope": "Public text retrieval, not HTTP header or indexing validation"
+    },
+    "whitespace": "Passed",
+    "production_deployment": false
+  }
+}

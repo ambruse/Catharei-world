@@ -2,6 +2,7 @@ const express = require('express');
 const { escapeHtml, postMetadata } = require('./seo');
 const { registerCatalogueSeo, isLuqaimat } = require('./catalogue-seo');
 const { normalizeDelivery } = require('./delivery-location');
+const { registerTechnicalSeo, previewMode, setPublicAssetCache } = require('./technical-seo');
 const cors = require('cors');
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
@@ -65,28 +66,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use((req, res, next) => {
-  const host = req.hostname;
-  const proto = String(req.headers['x-forwarded-proto'] || req.protocol).split(',')[0].trim();
-  const isProd = IS_RENDER || process.env.NODE_ENV === 'production';
-  const aliases = {
-    '/index.html': '/',
-    '/blog.html': '/blog',
-    '/blog/history-of-luqaimat.html': '/blog/history-of-luqaimat',
-    '/blog/best-arabic-sweets-gifting.html': '/blog/best-arabic-sweets-gifting',
-    // Retired pages: send their search traffic to the closest current page.
-    '/navigation/customized_cakes.html': '/navigation/cakes.html',
-    '/navigation/special.html': '/menu.html'
-  };
-  const canonicalPath = ['GET', 'HEAD'].includes(req.method) ? aliases[req.path] : undefined;
-  // Resolve hostname, protocol and known legacy path aliases in one redirect.
-  // Preserve language and tracking parameters used by the existing frontend.
-  const target = canonicalPath ? canonicalPath + req.originalUrl.slice(req.path.length) : req.originalUrl;
-  if (isProd && (host !== 'www.catharei.com' || proto === 'http')) {
-    return res.redirect(301, `https://www.catharei.com${target}`);
-  }
-  if (canonicalPath) return res.redirect(301, target);
-  next();
+registerTechnicalSeo(app, {
+  production: IS_RENDER || process.env.NODE_ENV === 'production',
+  preview: previewMode()
 });
 
 app.use((req, res, next) => {
@@ -127,8 +109,8 @@ app.get('/admin.html', requireAdmin, (req, res) => {
 });
 
 // ── Serve Images & Showcase Media from Persistent Disk ──
-app.use('/images/products', express.static(UPLOAD_DIR));
-app.use('/images/showcase', express.static(SHOWCASE_UPLOAD_DIR));
+app.use('/images/products', express.static(UPLOAD_DIR, { maxAge: '1d' }));
+app.use('/images/showcase', express.static(SHOWCASE_UPLOAD_DIR, { maxAge: '1d' }));
 
 // ── Dynamic Blog System ──
 // Dynamic Blog Feed / Directory
@@ -229,7 +211,7 @@ const publicFiles = new Set([
   'ramadan-eid.html', 'script.js', 'menu.js', 'menu-ar.js', 'styles.css', 'homepage.css', 'menu.css', 'toasts.css', 'robots.txt',
   'sitemap.xml', 'llms.txt', 'icons.css', 'location-picker.js', 'location-picker.css'
 ]);
-const publicStatic = express.static(__dirname);
+const publicStatic = express.static(__dirname, { setHeaders: setPublicAssetCache });
 // Free provider, replaceable with an operator-controlled style (including self hosting).
 app.get('/api/maps/config', (req, res) => {
   res.set('Cache-Control', 'public, max-age=300');

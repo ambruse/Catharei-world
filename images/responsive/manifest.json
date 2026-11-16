@@ -1,0 +1,97 @@
+{
+  "/images/products/1775115029250-903191392.webp": {
+    "width": 2785,
+    "height": 2031,
+    "bytes": 158642,
+    "variants": [
+      {
+        "url": "/images/responsive/1775115029250-903191392-640.webp",
+        "width": 640,
+        "height": 467,
+        "bytes": 25908
+      },
+      {
+        "url": "/images/responsive/1775115029250-903191392-960.webp",
+        "width": 960,
+        "height": 700,
+        "bytes": 44550
+      }
+    ]
+  },
+  "/images/products/1775125327728-831885018.webp": {
+    "width": 4096,
+    "height": 2730,
+    "bytes": 201598,
+    "variants": [
+      {
+        "url": "/images/responsive/1775125327728-831885018-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 18744
+      },
+      {
+        "url": "/images/responsive/1775125327728-831885018-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 31538
+      }
+    ]
+  },
+  "/images/products/1775125336887-558730937.webp": {
+    "width": 4096,
+    "height": 2730,
+    "bytes": 201598,
+    "variants": [
+      {
+        "url": "/images/responsive/1775125336887-558730937-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 18744
+      },
+      {
+        "url": "/images/responsive/1775125336887-558730937-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 31538
+      }
+    ]
+  },
+  "/images/products/1775138850586-203824645.webp": {
+    "width": 1248,
+    "height": 832,
+    "bytes": 85494,
+    "variants": [
+      {
+        "url": "/images/responsive/1775138850586-203824645-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 29890
+      },
+      {
+        "url": "/images/responsive/1775138850586-203824645-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 50876
+      }
+    ]
+  },
+  "/images/products/1775146563418-538236780.webp": {
+    "width": 4096,
+    "height": 2730,
+    "bytes": 295714,
+    "variants": [
+      {
+        "url": "/images/responsive/1775146563418-538236780-640.webp",
+        "width": 640,
+        "height": 427,
+        "bytes": 27512
+      },
+      {
+        "url": "/images/responsive/1775146563418-538236780-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 47424
+      }
+    ]
+  }
+}

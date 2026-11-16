@@ -6,7 +6,12 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "test:seo": "node scripts/check-seo.cjs --tests-only",
+    "audit:seo": "node scripts/audit-seo.cjs",
+    "build:images": "node scripts/build-responsive-images.cjs",
+    "check:seo": "node scripts/check-seo.cjs",
+    "audit:seo:http": "node scripts/audit-seo-http.cjs"
   },
   "keywords": [],
   "author": "",

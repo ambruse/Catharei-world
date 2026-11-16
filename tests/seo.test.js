@@ -27,7 +27,10 @@ before(async () => {
   // Never send real WhatsApp notifications or voice calls from checkout tests.
   fs.writeFileSync(path.join(dataDir, 'offline.cjs'), "global.fetch = async () => new Response('fixture notification suppressed', {status: 200});");
   const probe = net.createServer();
-  await new Promise(resolve => probe.listen(0, '127.0.0.1', resolve));
+  await new Promise((resolve, reject) => {
+    probe.once('error', reject);
+    probe.listen(0, '127.0.0.1', resolve);
+  });
   const port = probe.address().port;
   await new Promise(resolve => probe.close(resolve));
   origin = `http://127.0.0.1:${port}`;
@@ -141,9 +144,10 @@ test('public local assets and links resolve', async () => {
 });
 
 test('sitemap contains only reachable canonical indexable pages', async () => {
-  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
   for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    const response = await fetch(origin + new URL(url).pathname, { redirect: 'manual' });
+    const parsed = new URL(url);
+    const response = await fetch(origin + parsed.pathname + parsed.search, { redirect: 'manual' });
     assert.equal(response.status, 200, url);
     const html = await response.text();
     assert.ok(html.includes(`rel="canonical" href="${url}"`), url);
@@ -204,7 +208,7 @@ test('each active product has an indexable page linked from its category and the
   assert.match(html, /href="\/navigation\/cakes.html">cakes in Doha, Qatar<\/a>/);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => JSON.parse(m[1]));
   const product = schemas.find(s => s['@type'] === 'Product');
-  assert.deepEqual(product.offers, { '@type': 'Offer', price: '100.00', priceCurrency: 'QAR', url: 'https://www.catharei.com/menu/test-cake-honey-1' });
+  assert.deepEqual(product.offers, { '@type': 'Offer', price: '100.00', priceCurrency: 'QAR', url: 'https://www.catharei.com/menu/test-cake-honey-1', seller: { '@id': 'https://www.catharei.com/#organization' } });
   assert.ok(schemas.some(s => s['@type'] === 'BreadcrumbList'));
   const renamed = await fetch(origin + '/menu/old-name-1?lang=ar', { redirect: 'manual' });
   assert.equal(renamed.status, 301);
@@ -238,7 +242,7 @@ test('variant product schema never invents AggregateOffer and Luqaimat links fol
     assert.match(html,/Small: 40, Large: 60/);
     const article=await (await fetch(origin+'/blog/history-of-luqaimat')).text();
     assert.match(article,/href="\/luqaimat-qatar.html"/);
-    assert.match(article,/"dateModified":"2026-10-11"/);
+    assert.match(article,/"dateModified":"2026-11-16"/);
     assert.match(article,/"@type":"BreadcrumbList"/);
     await run('UPDATE products SET active=0 WHERE id=9901');
     assert.doesNotMatch(await (await fetch(origin+'/blog/history-of-luqaimat')).text(),/href="\/luqaimat-qatar.html"/);
@@ -329,25 +333,21 @@ test('guest checkout still persists an order in the disposable database', async 
 });
 
 test('audit fixes describe the correct pages, branch hours and reachable breadcrumbs', async () => {
-  const schemas = html => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const schemas = html => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m => { const value = JSON.parse(m[1]); return value['@graph'] || [value]; });
   const contact = await (await fetch(origin + '/contact.html')).text();
   const contactData = schemas(contact);
   assert.ok(contactData.some(s => s['@type'] === 'ContactPage' && s.url === 'https://www.catharei.com/contact.html'));
   assert.ok(!contact.includes('storefront.jpg'));
   assert.ok(!contact.includes('Full Menu'));
-  const branches = contactData.flatMap(s => s['@graph'] || []).filter(s => s['@type'] === 'Bakery');
-  assert.equal(branches.length, 3);
-  for (const branch of branches) {
-    assert.equal(branch.openingHoursSpecification.opens, branch['@id'].endsWith('#salwaroad') ? '06:00' : '07:00');
-    assert.equal(branch.openingHoursSpecification.closes, '23:00');
-  }
+  const branchRefs = contactData.find(s => s['@type'] === 'ContactPage').about;
+  assert.equal(branchRefs.length, 3);
+  assert.ok(branchRefs.every(ref => ref['@id'].endsWith('.html#branch')));
   for (const branch of ['al-aziziya', 'al-wakrah', 'al-kharaitiyat']) {
     const html = await (await fetch(origin + `/locations/${branch}.html`)).text();
     const data = schemas(html);
     const hours = data.find(s => s['@type'] === 'Bakery').openingHoursSpecification;
-    assert.equal(hours.opens, branch === 'al-aziziya' ? '06:00' : '07:00');
-    assert.equal(hours.closes, '23:00');
-    assert.ok(html.includes(`${hours.opens}–23:00`));
+    assert.equal(hours, undefined);
+    assert.match(html, /confirm today’s hours/);
     for (const item of data.find(s => s['@type'] === 'BreadcrumbList').itemListElement) {
       assert.equal((await fetch(origin + new URL(item.item).pathname)).status, 200);
     }
@@ -356,7 +356,8 @@ test('audit fixes describe the correct pages, branch hours and reachable breadcr
   assert.ok(blog.some(s => s['@type'] === 'Blog' && s.url === 'https://www.catharei.com/blog'));
   const delivery = await (await fetch(origin + '/delivery.html')).text();
   assert.ok(!/10PM|8AM|22:00/.test(delivery));
-  assert.ok(delivery.includes('06:00–23:00') && delivery.includes('07:00–23:00'));
+  assert.doesNotMatch(delivery, /06:00–23:00|07:00–23:00/);
+  assert.match(delivery, /confirm/i);
 });
 
 test('Arabic menu source works before JavaScript and preserves catalogue identity', async () => {
@@ -364,7 +365,7 @@ test('Arabic menu source works before JavaScript and preserves catalogue identit
   assert.ok(html.includes('<html lang="ar" dir="rtl">'));
   assert.ok(html.includes('<span>اكتشف</span><em>قائمتنا</em>'));
   assert.ok(html.includes('قائمة الحلويات والكيك والموالح | كاثاري قطر'));
-  assert.ok(html.includes('rel="canonical" href="https://www.catharei.com/menu.html"'));
+  assert.ok(html.includes('rel="canonical" href="https://www.catharei.com/menu.html?lang=ar"'));
   assert.equal((await fetch(origin + '/menu-ar.js')).status, 200);
   const { localize } = require('../menu-ar');
   const original = { id: 2, name: 'Mini Sandwich', description: 'Mini sandwich, a bite-sized treat. Small size packed in plate, big size in box', price: 40, image: '/images/example.jpg' };

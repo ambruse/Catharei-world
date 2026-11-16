@@ -47,6 +47,10 @@ test('mobile refinements preserve all page metadata, heading text, schema and an
 test('original link destinations are preserved with exact approved additions and delivery placeholder repairs', () => {
   for (const page of inventory.basePages) {
     const current = protectedContent(fs.readFileSync(path.join(root, page.file), 'utf8')).links;
+    if (seoApproved.pages[page.file]?.links) {
+      assert.deepEqual(current, seoApproved.pages[page.file].links, `${page.file}: reviewed SEO link destinations changed`);
+      continue;
+    }
     const expected = [...page.protectedContent.links];
     if (page.file === 'navigation/special_cakes.html') {
       for (let index = 0; index < expected.length; index++) {
