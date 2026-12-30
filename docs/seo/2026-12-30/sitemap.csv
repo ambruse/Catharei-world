@@ -1,0 +1,97 @@
+Live URL,HTTP,Declared canonical matches,Indexable in HTTP audit,Sample inbound pages,Google indexed
+https://www.catharei.com/about.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/blog,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/catering.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/contact.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/corporate-gifting.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /catering.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/delivery.html,200,yes,yes,/navigation/cakes.html,unknown
+https://www.catharei.com/faq.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/menu.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9 /menu/baklava-9?lang=ar /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/privacy.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/ramadan-eid.html,200,yes,yes,/catering.html /ramadan-eid.html,unknown
+https://www.catharei.com/terms.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/locations/al-aziziya.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/locations/al-kharaitiyat.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/locations/al-wakrah.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/navigation/cakes.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/navigation/Arabic_sweets.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/navigation/oriental_sweets.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/navigation/savories.html,200,yes,yes,/ /?lang=ar /baklava-qatar.html /blog/history-of-luqaimat?lang=ar /catering.html /contact.html /corporate-gifting.html /delivery.html /locations/al-aziziya.html?lang=ar /locations/al-kharaitiyat.html /locations/al-wakrah.html /luqaimat-qatar.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html /ramadan-eid.html,unknown
+https://www.catharei.com/blog/history-of-luqaimat,200,yes,yes,/luqaimat-qatar.html,unknown
+https://www.catharei.com/blog/best-arabic-sweets-gifting,200,yes,yes,/corporate-gifting.html /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/baklava-qatar.html,200,yes,yes,/ /?lang=ar /delivery.html /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu.html?lang=ar,200,yes,yes,/ /?lang=ar /baklava-qatar.html /delivery.html /menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html,unknown
+https://www.catharei.com/luqaimat-qatar.html,200,yes,yes,/ /?lang=ar /blog/history-of-luqaimat?lang=ar /navigation/Arabic_sweets.html /navigation/cakes.html,unknown
+https://www.catharei.com/menu/mini-sandwich-2,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/eclair-mix-box-4,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/crackers-mix-5,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/crispy-mix-6,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/mini-victoria-cake-7,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/baklava-9,200,yes,yes,/baklava-qatar.html /menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/eclair-bites-10,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/cheezy-rolls-with-sweet-sauces-11,200,yes,yes,/menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/rangeena-thamer-12,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/wafer-chocolate-cake-13,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/oreo-truffle-14,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/fruit-cheesecake-15,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/chocolate-crunchy-17,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/pistachio-kunafa-truffle-18,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/thamariya-19,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/galaxy-mix-20,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/jullash-mix-box-21,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/basbousa-caramel-22,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/basbousa-mix-23,200,yes,yes,/ /?lang=ar /menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/deccan-chocolate-24,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/salt-biscuit-25,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/mamoul-mix-26,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/crunchy-camel-eye-27,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/milky-beatifor-28,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/nutella-exotic-tart-box-29,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/pistachio-cake-31,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/milky-basbousa-32,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/kuwaiti-biscuits-33,200,yes,yes,/menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/nuts-chocolate-34,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/nutella-cake-box-35,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/pistachio-basbousa-36,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/lotus-basbousa-37,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/pomegranate-biscuits-38,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/lokmat-el-kadi-39,200,yes,yes,/luqaimat-qatar.html /menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/luqimat-molasses-dates-41,200,yes,yes,/ /?lang=ar /luqaimat-qatar.html /menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/mini-cheese-cake-round-42,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/brownish-mix-box-43,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/cake-lotus-44,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/raffaello-cake-45,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/red-velvet-cake-46,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/cake-oreo-47,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/cake-pistachio-48,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/cake-tiramisu-50,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/cake-mango-52,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/cake-blueberry-53,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/chocolate-cake-54,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/half-half-cake-55,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/fruits-cake-56,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/cakes.html,unknown
+https://www.catharei.com/menu/anood-57,200,yes,yes,/ /?lang=ar /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/cream-shariya-58,200,yes,yes,/menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/dates-box-mix-59,200,yes,yes,/ /?lang=ar /menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/snickers-chocolate-60,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/galaxy-chocolate-61,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/mix-cheesecake-62,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/petit-four-mix-63,200,yes,yes,/menu.html /menu.html?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/cheesecake-pops-64,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/ultimate-mini-tart-box-65,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/cheese-bread-66,200,yes,yes,/menu.html /menu.html?lang=ar /menu/baklava-9 /menu/baklava-9?lang=ar /navigation/Arabic_sweets.html,unknown
+https://www.catharei.com/menu/fatayer-67,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/mini-french-sandwich-68,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/saj-roll-platter-69,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/chef-special-chicken-sandwich-70,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/fried-ball-sandwich-71,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/tortilla-rolls-with-chips-72,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/mini-bites-73,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/croissant-sandwich-74,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/vine-leaves-75,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/brown-sandwich-76,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/fancy-fatayer-77,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/musakhan-78,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/fathair-mix-siniya-79,200,yes,yes,/menu.html /menu.html?lang=ar,unknown
+https://www.catharei.com/menu/london-cake-80,200,yes,yes,/ /?lang=ar /menu.html /menu.html?lang=ar /navigation/cakes.html,unknown

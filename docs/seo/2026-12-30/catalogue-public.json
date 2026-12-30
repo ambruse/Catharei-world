@@ -1,0 +1,38 @@
+{
+  "generatedAt": "2026-12-30T15:23:50.304Z",
+  "mode": "source-and-handler",
+  "catalogue": {
+    "source": "offline-public-snapshot",
+    "products": 72,
+    "productRoutesMatched": 72,
+    "catalogueSHA256": "d15d464509d3224f90e98c873a71900c3a000bd029fb0527bd25878f8a10bf33",
+    "sitemapSHA256": "aeced2661b7f38dfdc75e747295c83780f4d1cdfe9f3ce10b6561dcec94adb61"
+  },
+  "origin": "https://www.catharei.com",
+  "pages": 97,
+  "sitemap": {
+    "status": 200,
+    "urls": 96
+  },
+  "linkGraph": {
+    "indexable": 96,
+    "orphans": 0,
+    "unresolved": 0
+  },
+  "findings": [
+    {
+      "url": "/menu/baklava-9",
+      "code": "incomplete-product-description",
+      "detail": "Confirm product copy and pack details with the catalogue owner",
+      "severity": "warning"
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Not a live HTTP or browser crawl",
+    "HTML checks use repository tag conventions",
+    "Empty alt attributes are allowed for decorative images; semantic accuracy requires review",
+    "Article body assembly is a source projection; integration tests cover actual server routing",
+    "No Google indexing, rich-result eligibility, analytics or field performance verification"
+  ]
+}

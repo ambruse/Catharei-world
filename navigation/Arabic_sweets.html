@@ -218,11 +218,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </nav>
 
 
-  <main><nav class="container seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Arabic Sweets in Doha, Qatar</nav>
+  <main><nav class="container seo-breadcrumb" aria-label="Breadcrumb"><a href="/" data-i18n="nav.home">Home</a> / <span data-i18n="cat.arabicSweetsCrumb">Arabic Sweets in Doha, Qatar</span></nav>
     <section class="menu-hero">
-      <h1>Baklava &amp; Arabic Sweets in Doha, Qatar</h1>
-      <p data-i18n="cat.arabicSweetsDesc">A rich tapestry of traditional flavors and premium pistachios.</p>
+      <h1 data-ar="بقلاوة وحلويات عربية في الدوحة، قطر">Baklava &amp; Arabic Sweets in Doha, Qatar</h1>
+      <p data-ar="اختر حلويات للضيافة أو للإهداء. اضغط على الصنف لمعرفة السعر وتفاصيل العبوة.">Choose sweets for a gift or a gathering. Open an item to see its price and check the pack details.</p>
     </section>
+    <script>
+      // Apply the heading before the larger storefront script and product images load.
+      if (document.documentElement.lang === 'ar') {
+        document.querySelectorAll('.menu-hero [data-ar]').forEach(el => { el.textContent = el.dataset.ar; });
+      }
+    </script>
 
     <div class="menu-container" style="margin-top: 50px;">
       <div class="menu-grid" id="product-grid" data-category="arabic_sweets"></div>

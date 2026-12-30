@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
 (() => {
   if (window.cathareiContactTrackingInstalled) return;
   window.cathareiContactTrackingInstalled = true;
+  const services = new Map([['/catering.html', 'catering'], ['/corporate-gifting.html', 'corporate_gifting']]);
   const destinations = new Map([
     ['tel:+97450942255', ['click_to_call', 'branch_id', 'salwa-road']],
     ['tel:+97440075555', ['click_to_call', 'branch_id', 'al-wakrah']],
@@ -60,10 +61,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (event.defaultPrevented || !['catharei.com', 'www.catharei.com'].includes(window.location.hostname) ||
           typeof window.gtag !== 'function' || window['ga-disable-G-RYKLR11ZQT']) return;
       const anchor = event.target?.closest?.('a[href]');
-      const destination = destinations.get(anchor?.getAttribute('href'));
+      const href = anchor?.getAttribute('href');
+      const service = services.get(window.location.pathname);
+      const email = href === 'mailto:info@catharei.com';
+      const inquiry = service && anchor?.closest('main') && (email || href === 'tel:+97450942255');
+      if (inquiry && email) {
+        window.gtag('event', 'inquiry_email_click', { send_to: 'G-RYKLR11ZQT', service });
+        return;
+      }
+      const destination = destinations.get(href);
       if (!destination) return;
       const [name, key, value] = destination;
-      window.gtag('event', name, { send_to: 'G-RYKLR11ZQT', [key]: value });
+      window.gtag('event', name, { send_to: 'G-RYKLR11ZQT', [key]: value, ...(inquiry ? { service } : {}) });
     } catch (_) { /* Optional measurement must never interrupt navigation. */ }
   });
 })();
@@ -210,8 +219,6 @@ const translations = {
     "cart.apply": "Apply coupon",
     "cart.update": "Update cart",
     "cat.savoriesDesc": "Discover our handcrafted savory delights baked to perfection.",
-    "cat.arabicSweetsDesc": "A rich tapestry of traditional flavors and premium pistachios.",
-    "cat.cakesDesc": "Classic, fluffy, and freshly baked cakes for every occasion.",
     "cat.orientalSweetsDesc": "Delicate pastries inspired by the rich traditions of the Orient.",
     "cat.specialDesc": "Unique and exclusive desserts crafted for special moments.",
     "cat.specialCakesDesc": "Artisan cakes designed to make every celebration unforgettable.",
@@ -326,6 +333,25 @@ const translations = {
     "footer.help": "مساعدة",
     "footer.follow": "تابعنا",
     "nav.home": "الرئيسية",
+    "nav.cart": "السلة",
+    "nav.account": "الحساب",
+    // Branch pages keep English labels in the HTML source.
+    "branch.kharaitiyatVisit": "زوروا فرع الخريطيات",
+    "branch.wakrahVisit": "زوروا فرع الوكرة",
+    "branch.aziziyaVisit": "زوروا فرع طريق سلوى",
+    "branch.visit": "تصفّحوا قائمة الكيك والحلويات والموالح قبل الزيارة، واتصلوا بالفرع للتأكد من توفر الأصناف والكميات المطلوبة وموعد الاستلام.",
+    "branch.kharaitiyatAddress": "الخريطيات",
+    "branch.wakrahAddress": "720، الوكرة",
+    "branch.aziziyaAddress": "مبنى 384، شارع 340، طريق سلوى، الوعب / العزيزية، الدوحة",
+    "branch.address": "العنوان",
+    "branch.plusCode": "رمز الموقع",
+    "branch.hours": "ساعات العمل",
+    "branch.confirm": "يرجى الاتصال بالفرع للتأكد من مواعيد العمل اليوم.",
+    "branch.phone": "الهاتف",
+    "branch.directions": "الاتجاهات",
+    "branch.order": "اطلب عبر الموقع",
+    "cat.cakesCrumb": "كيك في الدوحة، قطر",
+    "cat.arabicSweetsCrumb": "حلويات عربية في الدوحة، قطر",
     "nav.contact": "اتصل بنا",
     "nav.faq": "الأسئلة الشائعة",
     "nav.privacy": "سياسة الخصوصية",
@@ -371,8 +397,6 @@ const translations = {
     "cart.apply": "تطبيق الكود",
     "cart.update": "تحديث السلة",
     "cat.savoriesDesc": "اكتشف موالحنا الحرفية المخبوزة بإتقان.",
-    "cat.arabicSweetsDesc": "نسيج غني من النكهات التقليدية والفستق الفاخر.",
-    "cat.cakesDesc": "كعكات كلاسيكية هشة ومخبوزة طازجة لكل مناسبة.",
     "cat.orientalSweetsDesc": "معجنات رقيقة مستوحاة من التقاليد الغنية للشرق.",
     "cat.specialDesc": "حلويات فريدة وحصرية مصممة للحظات الخاصة.",
     "cat.specialCakesDesc": "كعكات حرفية مصممة لتجعل كل احتفال لا يُنسى.",
@@ -473,6 +497,11 @@ function initLanguage() {
   const htmlTag = document.documentElement;
   htmlTag.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
   htmlTag.setAttribute('lang', currentLang);
+  if (currentLang === 'ar') {
+    document.querySelectorAll('a[href="/menu.html"]').forEach(link => {
+      link.href = '/menu.html?lang=ar';
+    });
+  }
 }
 
 function updateCartBadgeUI() {
@@ -873,7 +902,8 @@ async function syncCategoryCircleImages(existingProducts) {
       // Find the first product in this category
       const product = products.find(p => p.category === categoryId);
       if (product && product.image) {
-        let imgSrc = product.image;
+        let imgSrc = window.cathareiMedia?.photo(product.image) || product.image;
+        if (imgSrc === window.cathareiMedia?.fallback) return;
         if (!imgSrc.startsWith('http') && !imgSrc.startsWith('/') && !imgSrc.startsWith('data:')) {
           imgSrc = '/' + imgSrc;
         }
@@ -881,6 +911,11 @@ async function syncCategoryCircleImages(existingProducts) {
           // A changed CMS image must not retain candidates for the previous photo.
           img.removeAttribute('srcset');
           img.removeAttribute('sizes');
+          const candidates = window.cathareiMedia?.candidates(imgSrc);
+          if (candidates) {
+            img.sizes = '220px';
+            img.srcset = candidates;
+          }
           img.src = imgSrc;
         }
       }
@@ -952,13 +987,14 @@ function initHomeEnhancements() {
 // Mirrors productPath() in catalogue-seo.js.
 function productPath(product) {
   const slug = String(product.name || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'item';
-  return `/menu/${slug}-${encodeURIComponent(product.id)}`;
+  return `/menu/${slug}-${encodeURIComponent(product.id)}${currentLang === 'ar' ? '?lang=ar' : ''}`;
 }
 
 function renderProducts(productsList) {
   const grid = document.getElementById('product-grid');
-  if(!grid) return;
-  grid.innerHTML = ''; // Clear
+  // Keep the server-rendered links usable if an enhancement resource failed.
+  if (!grid || !window.cathareiMedia) return;
+  grid.innerHTML = '';
 
   if(productsList.length === 0) {
     grid.innerHTML = `<div style='grid-column:1/-1;text-align:center;padding:60px 20px;color:#666;'>
@@ -968,34 +1004,33 @@ function renderProducts(productsList) {
     return;
   }
 
-  productsList.forEach(product => {
+  const media = window.cathareiMedia;
+  productsList.forEach(row => {
+    const product = currentLang === 'ar' && window.cathareiArabicCatalogue
+      ? window.cathareiArabicCatalogue.localize(row) : row;
     const card = document.createElement('div');
     card.className = 'menu-item';
     card.id = `product-${product.id}`;
 
     // Dynamic naming handling for database
     let titleText = product.name;
-    let titleI18nAttr = '';
     if (currentLang === 'ar' && product.name_ar) {
         titleText = product.name_ar;
     } else if (product.nameKey && translations[currentLang][product.nameKey]) {
         titleText = translations[currentLang][product.nameKey];
-        titleI18nAttr = `data-i18n="${product.nameKey}"`;
     }
 
-    let descriptionText = product.description || '';
+    let descriptionText = product.description?.trim() === 'T' ? '' : product.description || '';
     if (currentLang === 'ar' && product.description_ar) {
         descriptionText = product.description_ar;
     }
 
-    // Resolve image path
-    let imgSrc = product.image || '';
-    if (imgSrc && !imgSrc.startsWith('http') && !imgSrc.startsWith('/') && !imgSrc.startsWith('data:')) {
-      imgSrc = '/' + imgSrc;
-    }
+    const image = media.photo(product.image);
+    const imageAttributes = media.attributes(image, titleText);
+    const currency = currentLang === 'ar' ? 'ر.ق' : 'QAR';
 
     // Premium pricing logic (handling variants)
-    let priceHTML = product.price ? `QR ${parseFloat(product.price).toFixed(2)}` : '';
+    let priceHTML = product.price ? `${currency} ${parseFloat(product.price).toFixed(2)}` : '';
     if (product.variants && product.variants !== 'null') {
       try {
         const variants = typeof product.variants === 'string' ? JSON.parse(product.variants) : product.variants;
@@ -1006,47 +1041,49 @@ function renderProducts(productsList) {
           const activeVariants = allSizes
             .filter(s => variants[s] !== undefined && !disabled.includes(s))
             .map(s => {
-              const name = s.charAt(0).toUpperCase() + s.slice(1);
-              return `${name}: ${variants[s]}`;
+              const name = currentLang === 'ar' ? { small: 'صغير', medium: 'وسط', large: 'كبير' }[s] : s.charAt(0).toUpperCase() + s.slice(1);
+              return `${name}: ${Number(variants[s])}`;
             });
 
           if (activeVariants.length > 0) {
-            priceHTML = `<span style="font-size:0.8rem; font-weight:600;">${activeVariants.join(', ')}</span>`;
+            priceHTML = `<span style="font-size:0.8rem; font-weight:600;">${currency} ${activeVariants.join(', ')}</span>`;
           }
         }
       } catch (e) { console.error("Error parsing variants", e); }
     }
 
-    const variantsData = (typeof product.variants === 'string' ? product.variants : JSON.stringify(product.variants) || '').replace(/'/g, "&#39;");
-    const addButton = `<button class="menu-add-button add-to-cart" type="button"
-      data-variants='${variantsData}'
-      onclick="addToCart(event, '${product.id}', '${product.name.replace(/'/g, "\\'")}', ${product.price || 0}, '${(product.image || '').replace(/'/g, "\\'")}', this.dataset.variants)"
-      data-i18n="btn.addCart">Add to cart</button>`;
+    const variantsData = typeof product.variants === 'string' ? product.variants : JSON.stringify(product.variants) || '';
+    const addButton = '<button class="menu-add-button add-to-cart" type="button" data-i18n="btn.addCart">Add to cart</button>';
 
     // Category pages use the same editorial card language as the full menu.
     if (document.body.classList.contains('menu-page')) {
       card.innerHTML = `
         <div class="menu-product-media">
-          <img loading="lazy" decoding="async" src="${imgSrc || 'https://via.placeholder.com/400x500?text=' + product.name}" alt="${titleText}">
+          <img loading="lazy" decoding="async" ${imageAttributes}>
         </div>
         <div class="menu-item-info">
-          <h2 class="menu-item-name"><a href="${productPath(product)}" ${titleI18nAttr}>${titleText}</a></h2>
+          <h2 class="menu-item-name"><a href="${productPath(product)}"></a></h2>
           <div class="menu-item-price">${priceHTML}</div>
-          <p class="menu-item-desc">${descriptionText}</p>
+          <p class="menu-item-desc"></p>
           <div class="menu-item-actions">${addButton}</div>
         </div>`;
     } else {
       card.innerHTML = `
-        <img loading="lazy" src="${imgSrc || 'https://via.placeholder.com/400x300?text=' + product.name}" class="menu-item-img" alt="${titleText}">
+        <img loading="lazy" class="menu-item-img" ${imageAttributes}>
         <div class="menu-item-info">
           <div>
-            <div class="menu-item-name"><a href="${productPath(product)}" ${titleI18nAttr}>${titleText}</a></div>
+            <div class="menu-item-name"><a href="${productPath(product)}"></a></div>
             <div class="menu-item-price">${priceHTML}</div>
-            <div class="menu-item-desc">${descriptionText}</div>
+            <div class="menu-item-desc"></div>
           </div>
           ${addButton}
         </div>`;
     }
+    card.querySelector('.menu-item-name a').textContent = titleText;
+    card.querySelector('.menu-item-desc').textContent = descriptionText;
+    card.querySelector('.menu-add-button').addEventListener('click', event => {
+      addToCart(event, String(product.id), product.name, Number(product.price || 0), image, variantsData);
+    });
     grid.appendChild(card);
 
   });

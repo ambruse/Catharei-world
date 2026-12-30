@@ -17,6 +17,11 @@ const contentPaths = [
   '/locations/al-aziziya.html', '/locations/al-wakrah.html', '/locations/al-kharaitiyat.html'
 ];
 const canonicalPaths = new Map(contentPaths.map(value => [value.toLowerCase(), value]));
+// The two retired .html article aliases already identify their exact successors.
+// Only normalize known slugs. Other articles are resolved against posts.json.
+for (const target of Object.values(aliases)) {
+  if (target.startsWith('/blog/')) canonicalPaths.set(target.toLowerCase(), target);
+}
 
 function previewMode(env = process.env) {
   return env.SEO_NOINDEX === 'true' || env.NODE_ENV === 'staging';
@@ -33,18 +38,26 @@ function setPublicAssetCache(res, filename) {
 function canonicalRedirect(req, { production = false, preview = false } = {}) {
   const read = ['GET', 'HEAD'].includes(req.method);
   let pathname = req.path;
+  let query = req.originalUrl.slice(req.path.length);
   if (read) {
     const clean = pathname.replace(/\/+$/, '') || '/';
     pathname = aliases[clean.toLowerCase()] || canonicalPaths.get(clean.toLowerCase()) || pathname;
     // Express accepts trailing slashes on these dynamic routes. Remove that duplicate.
     if (/^\/blog\/[^/]+\/$/.test(pathname)) pathname = pathname.slice(0, -1);
+    // Historical links used the hreflang fallback as a language choice. Remove
+    // only that no-op token, keeping real language choices and raw campaign bytes.
+    if (query.includes('lang=x-default') && canonicalPaths.has(pathname.toLowerCase()) &&
+        new URLSearchParams(query).getAll('lang').length === 1) {
+      const parts = query.slice(1).split('&').filter(part => part !== 'lang=x-default');
+      query = parts.length ? '?' + parts.join('&') : '';
+    }
   }
-  const target = pathname + req.originalUrl.slice(req.path.length);
+  const target = pathname + query;
   const proto = String(req.headers['x-forwarded-proto'] || req.protocol).split(',')[0].trim();
   if (production && !preview && (req.hostname !== 'www.catharei.com' || proto === 'http')) {
     return ORIGIN + target;
   }
-  return pathname !== req.path ? target : null;
+  return target !== req.originalUrl ? target : null;
 }
 
 function registerTechnicalSeo(app, { production = false, preview = false } = {}) {

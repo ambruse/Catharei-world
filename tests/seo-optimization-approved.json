@@ -715,7 +715,7 @@
       "schema": [
         "\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"CollectionPage\",\n      \"name\": \"Sweets, Cakes & Savouries Menu | CATHAREi Qatar\",\n      \"description\": \"Browse CATHAREi’s menu of Arabic sweets, oriental desserts, cakes and savouries in Qatar. Choose your favourites and contact your nearest branch.\",\n      \"url\": \"https://www.catharei.com/menu.html\",\n      \"publisher\": {\n        \"@id\": \"https://www.catharei.com/#organization\"\n      },\n      \"@id\": \"https://www.catharei.com/menu.html#webpage\",\n      \"isPartOf\": {\n        \"@id\": \"https://www.catharei.com/#website\"\n      },\n      \"inLanguage\": \"en-QA\"\n    }\n  ]\n}\n"
       ],
-      "reason": "2026-11-16: authorized phases 4–6. Reviewed source metadata, page/entity graph, factual help copy and social image descriptions; layouts, scripts and commerce controls preserved.",
+      "reason": "2026-12-30: remove unused initMenu template literal (never rendered). Visible headings retained.",
       "title": "<title>Sweets, Cakes &amp; Savouries Menu | CATHAREi Qatar</title>",
       "meta": [
         "<meta charset=\"UTF-8\">",
@@ -739,7 +739,6 @@
         "Exploreour menu",
         "All creations00",
         "قائمة الحلويات والكيك والمعجنات في قطر",
-        "${translations[currentLang]?.[cat.i18n] || cat.label}",
         "Links",
         "Help",
         "Follow Us",
@@ -1374,16 +1373,16 @@
   },
   "files": {
     "posts.json": {
-      "sha256": "259ba42b2d880aedfbfa1a3475b797c19d357266c0108cdec8c874d4358b8a14",
-      "reason": "2026-11-16 phases 7–10: related product/guide links and factual gifting article introduction."
+      "sha256": "27b83873593dd264624aa926a5256bd34d3bd3df57dfb285ebc41533aeb4dcee",
+      "reason": "2026-12-30: Revised bilingual luqaimat guide, primary source and modification date."
     },
     "seo.js": {
       "sha256": "6baa32d8402b7b9ff5f8a95cf0114700a441630553ad29ca86fbbd0ab5572766",
       "reason": "2026-11-16: stable article/page/entity references, literal-safe metadata replacement and social image descriptions."
     },
     "catalogue-seo.js": {
-      "sha256": "78fcd5f1f32951b7aaf4f980667d7088c6a6a4df4719763f617fae836f9a1333",
-      "reason": "2026-11-16 final review: omit known placeholder URLs from Product image and use existing branded social image fallback. Visible catalogue and product records unchanged."
+      "sha256": "dc98bf6a243f054fb30c1253cf74175319473fd1dc229913d6971a36389b2dd8",
+      "reason": "2026-12-30: Arabic product journey, placeholder handling and inventory-aware category links."
     }
   }
 }

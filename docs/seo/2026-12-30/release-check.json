@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-30T15:23:50.309Z",
+  "catalogue": "offline-public-snapshot",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Syntax: server.js",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: script.js",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: menu.js",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: menu-ar.js",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: seo.js",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: catalogue-seo.js",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: technical-seo.js",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: product-images.js",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: catalogue-media.js",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: scripts/audit-seo.cjs",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: scripts/audit-seo-http.cjs",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: scripts/check-seo.cjs",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: scripts/lib/seo-quality.cjs",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: scripts/lib/seo-catalogue.cjs",
+      "exitCode": 0
+    },
+    {
+      "name": "Syntax: scripts/lib/seo-http.cjs",
+      "exitCode": 0
+    },
+    {
+      "name": "Offline tests",
+      "exitCode": 0
+    },
+    {
+      "name": "Catalogue/source audit",
+      "exitCode": 0
+    }
+  ],
+  "excluded": [
+    "tests/seo.test.js requires a listening server; run npm test in a permitted environment",
+    "HTTP crawl is opt-in via npm run audit:seo:http -- --base-url URL",
+    "Google account and real-user measurements require external evidence"
+  ]
+}

@@ -242,7 +242,7 @@ test('variant product schema never invents AggregateOffer and Luqaimat links fol
     assert.match(html,/Small: 40, Large: 60/);
     const article=await (await fetch(origin+'/blog/history-of-luqaimat')).text();
     assert.match(article,/href="\/luqaimat-qatar.html"/);
-    assert.match(article,/"dateModified":"2026-11-16"/);
+    assert.match(article,/"dateModified":"2026-12-30"/);
     assert.match(article,/"@type":"BreadcrumbList"/);
     await run('UPDATE products SET active=0 WHERE id=9901');
     assert.doesNotMatch(await (await fetch(origin+'/blog/history-of-luqaimat')).text(),/href="\/luqaimat-qatar.html"/);

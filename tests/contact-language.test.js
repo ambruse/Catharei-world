@@ -62,3 +62,17 @@ test('optional discovery document links resolve to existing public route sources
     assert.ok(pathname === '/blog' || fs.existsSync(require('node:path').join(__dirname, '..', pathname)), pathname);
   }
 });
+
+test('service inquiry intent adds only a fixed label and never double counts a phone click', () => {
+  for (const [page, service] of [['catering','catering'], ['corporate-gifting','corporate_gifting']]) {
+    const app = setup();
+    app.window.location.pathname = '/' + page + '.html';
+    const click = href => app.handlers[0]({target: {closest: () => ({getAttribute: () => href, closest: s => s === 'main'})}});
+    click('mailto:info@catharei.com');
+    click('tel:+97450942255');
+    click('mailto:info@catharei.com?subject=private');
+    assert.deepEqual(app.calls.map(row => row[1]), ['inquiry_email_click', 'click_to_call']);
+    for (const call of app.calls) assert.equal(call[2].service, service);
+    assert.doesNotMatch(JSON.stringify(app.calls), /private|974|@/);
+  }
+});

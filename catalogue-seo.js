@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { escapeHtml: e, pageEntity } = require('./seo');
 const { localize: arabicProduct } = require('./menu-ar');
+const media = require('./catalogue-media');
 const ORIGIN = 'https://www.catharei.com';
 const LUQ_PATH = '/luqaimat-qatar.html';
 const BAKLAVA_PATH = '/baklava-qatar.html';
@@ -19,12 +20,6 @@ function imageUrl(value) {
     const url = new URL(String(value).startsWith('http') ? value : '/' + String(value).replace(/^\/+/, ''), ORIGIN);
     return /^https?:$/.test(url.protocol) && !/^[a-z]+:/i.test(value.replace(/^https?:/i, '')) ? url.href : '';
   } catch { return ''; }
-}
-function isPlaceholderImage(value) {
-  try {
-    const hostname = new URL(value).hostname;
-    return ['via.placeholder.com', 'placehold.co', 'placehold.it', 'placeholder.com'].includes(hostname);
-  } catch { return false; }
 }
 function priceText(product) {
   try {
@@ -71,15 +66,33 @@ function priceRange(product) {
   const price = Number(product.price);
   return product.price !== null && product.price !== undefined && String(product.price).trim() !== '' && Number.isFinite(price) && price > 0 ? [price, price] : null;
 }
-function cards(products, language = 'en') {
+// Do not publish the known single-letter catalogue placeholder as product copy.
+function productDescription(product, arabic) {
+  const value = String((arabic && product.description_ar) || product.description || '').trim();
+  return value === 'T' ? '' : value;
+}
+
+function localizedPrice(product, arabic) {
+  const price = priceText(product).replace(/^(Small|Medium|Large):/, 'QAR $&');
+  return arabic ? price.replace(/Small/g, 'صغير').replace(/Medium/g, 'وسط').replace(/Large/g, 'كبير').replace(/QAR/g, 'ر.ق') : price;
+}
+
+function cards(products, language = 'en', categoryGrid = false) {
   return products.map(product => {
     const arabic = language === 'ar';
     const localized = arabic ? arabicProduct(product) : product;
     const name = arabic && localized.name_ar ? localized.name_ar : product.name;
-    const description = arabic && localized.description_ar ? localized.description_ar : product.description;
-    const price = arabic ? priceText(product).replace(/Small/g, 'صغير').replace(/Medium/g, 'وسط').replace(/Large/g, 'كبير').replace(/QAR/g, 'ر.ق') : priceText(product);
-    const image = imageUrl(product.image);
-    return `<article class="menu-item" id="product-${e(product.id)}">${image ? `<img class="menu-item-img" loading="lazy" width="400" height="300" src="${e(image)}" alt="${e(name || '')}">` : ''}<div class="menu-item-info"><div><h2 class="menu-item-name"><a href="${e(productPath(product))}">${e(name || '')}</a></h2><p class="menu-item-price">${e(price)}</p><p class="menu-item-desc">${e(description || '')}</p>${!arabic && product.name_ar ? `<p lang="ar" dir="rtl">${e(product.name_ar)}</p>` : ''}</div><a href="${e(productPath(product))}${arabic ? '?lang=ar' : ''}">${arabic ? 'عرض المنتج والطلب' : 'View product &amp; order'}</a></div></article>`;
+    const description = productDescription(localized, arabic);
+    const price = localizedPrice(product, arabic);
+    const href = e(productPath(product)) + (arabic ? '?lang=ar' : '');
+    const photo = `<img class="menu-item-img" loading="lazy" width="400" height="300" ${media.attributes(product.image, name)}>`;
+    const details = `<h2 class="menu-item-name"><a href="${href}">${e(name || '')}</a></h2><p class="menu-item-price">${e(price)}</p><p class="menu-item-desc">${e(description || '')}</p>${!arabic && product.name_ar ? `<p lang="ar" dir="rtl">${e(product.name_ar)}</p>` : ''}`;
+    const action = `<a href="${href}">${arabic ? 'عرض المنتج والطلب' : 'View product &amp; order'}</a>`;
+    // Match the enhanced category grid's reserved media area before the API returns.
+    const body = categoryGrid
+      ? `<div class="menu-product-media">${photo}</div><div class="menu-item-info">${details}<div class="menu-item-actions">${action}</div></div>`
+      : `${photo}<div class="menu-item-info"><div>${details}</div>${action}</div>`;
+    return `<article class="menu-item" id="product-${e(product.id)}">${body}</article>`;
   }).join('');
 }
 function catalogueSchema(products, pagePath, language = 'en') {
@@ -93,48 +106,72 @@ function metadata(html, title, description, pagePath) {
   const values = { description, 'og:title': title, 'twitter:title': title, 'og:description': description, 'twitter:description': description, 'og:url': ORIGIN + pagePath };
   return html.replace(/<meta\s+(?:name|property)="([^"]+)"\s+content="[^"]*"\s*\/?>/g, (tag, key) => key in values ? tag.replace(/content="[^"]*"/, () => `content="${e(values[key])}"`) : tag);
 }
-function productPage(template, product, related) {
-  const name = displayName(product);
+// Apply the same direction as script.js before the first catalogue paint.
+// Menu variants already have their own server-rendered language policy.
+function catalogueDirection(html) {
+  return html.replace('</head>', `<script>
+    try {
+      const choice = new URLSearchParams(location.search).get('lang');
+      if (choice === 'ar' || (choice !== 'en' && localStorage.getItem('catharei-lang') === 'ar')) {
+        document.documentElement.dir = 'rtl';
+        document.documentElement.lang = 'ar';
+      }
+    } catch { /* Storage can be unavailable. Keep the source direction. */ }
+  </script></head>`);
+}
+
+function arabicMenuLinks(html) {
+  return html.replace(/(<a\b[^>]*\shref=")\/menu\.html"/g, '$1/menu.html?lang=ar"');
+}
+
+function productPage(template, product, related, arabic = false) {
+  const localized = arabic ? arabicProduct(product) : product;
+  const name = (arabic && localized.name_ar) || displayName(product);
+  const suffix = arabic ? '?lang=ar' : '';
   const category = CATEGORIES[product.category];
   const pagePath = productPath(product);
-  const image = imageUrl(product.image);
-  // A placeholder is not a photograph of this product. Keep the storefront
-  // unchanged, but omit it from Product markup and use the real brand asset
-  // for sharing instead. The catalogue still needs an owner-supplied photo.
-  const productImage = image && !isPlaceholderImage(image) ? image : '';
-  const price = priceText(product);
-  const description = String(product.description || '').trim();
-  const where = category ? `${category.label} · Doha, Qatar` : 'Doha, Qatar';
+  const image = media.photo(product.image);
+  const productImage = image === media.fallback ? '' : imageUrl(image);
+  const price = localizedPrice(product, arabic);
+  const description = productDescription(localized, arabic);
+  const where = arabic ? (category ? category.ar + ' · الدوحة، قطر' : 'الدوحة، قطر') : category ? `${category.label} · Doha, Qatar` : 'Doha, Qatar';
   const supportingLinks = isBaklava(product)
     ? '<p>Compare the <a href="/baklava-qatar.html">current baklava selection</a> or read our <a href="/blog/best-arabic-sweets-gifting">Arabic sweets gifting guide</a>.</p>'
     : isLuqaimat(product)
       ? '<p>Explore <a href="/luqaimat-qatar.html">current luqaimat portions</a> or read about <a href="/blog/history-of-luqaimat">luqaimat, its meaning and Qatar’s food traditions</a>.</p>'
       : '';
-  const metaDescription = `${name}${description ? ` – ${description.replace(/\s+/g, ' ').slice(0, 90).replace(/\s+\S*$/, '')}` : ''}. ${price ? price.replace(/^(?!QAR)/, 'QAR ') + '. ' : ''}Order from CATHAREi Bakery & Sweets in Doha, Qatar.`;
+  const metaDescription = arabic
+    ? `${name} في قطر. ${price ? price + '. ' : ''}اطلب من كاثاري أو تواصل مع الفرع للاستفسار عن المكونات والكميات.`
+    : `${name}${description ? ` – ${description.replace(/\s+/g, ' ').slice(0, 90).replace(/\s+\S*$/, '')}` : ''}. ${price ? price.replace(/^(?!QAR)/, 'QAR ') + '. ' : ''}Order from CATHAREi Bakery & Sweets in Doha, Qatar.`;
   let html = template.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
-  html = metadata(html, `${name} in Doha, Qatar | CATHAREi`, metaDescription, pagePath);
+  // Language is a display preference until the whole product page is translated.
+  html = catalogueDirection(html);
+  if (arabic) html = arabicMenuLinks(html).replace('<html lang="en" dir="ltr">', '<html lang="ar" dir="rtl">');
+  html = metadata(html, arabic ? `${name} في قطر | كاثاري` : `${name} in Doha, Qatar | CATHAREi`, metaDescription, pagePath);
   const socialImage = productImage || ORIGIN + '/images/misc/Catharei_logo.webp';
   const socialAlt = productImage ? name : 'CATHAREi Bakery & Sweets logo';
   html = html.replace(/<meta\s+(?:name|property)="(?:og|twitter):image"\s+content="[^"]*"\s*\/?>/g, tag => tag.replace(/content="[^"]*"/, () => `content="${e(socialImage)}"`));
   html = html.replace(/<meta\s+(?:name|property)="(?:og|twitter):image:alt"\s+content="[^"]*"\s*\/?>/g, tag => tag.replace(/content="[^"]*"/, () => `content="${e(socialAlt)}"`));
   const variants = typeof product.variants === 'string' ? product.variants : (product.variants ? JSON.stringify(product.variants) : '');
-  const main = `<main><nav class="container seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / ${category ? `<a href="${category.path}">${e(category.label)}</a> / ` : ''}${e(name)}</nav>
+  const main = `<main><nav class="container seo-breadcrumb" aria-label="Breadcrumb"><a href="/${suffix}">${arabic ? 'الرئيسية' : 'Home'}</a> / ${category ? `<a href="${category.path}${suffix}">${e(arabic ? category.ar : category.label)}</a> / ` : ''}${e(name)}</nav>
     <article class="container product-page" id="product-${e(product.id)}">
-      ${image ? `<img class="product-page-img" width="560" height="700" fetchpriority="high" decoding="async" src="${e(image)}" alt="${e(name)}">` : ''}
+      <img class="product-page-img" width="560" height="700" fetchpriority="high" decoding="async" ${media.attributes(image, name, '(max-width: 680px) 94vw, 560px')}>
       <div class="product-page-info">
         <h1>${e(name)}</h1>
         <p class="product-page-where">${e(where)}</p>
-        ${price ? `<p class="menu-item-price">${e(price.replace(/^(?!QAR)/, 'QAR '))}</p>` : ''}
-        ${description ? `<p>${e(description)}</p>` : ''}
-        ${product.name_ar ? `<p lang="ar" dir="rtl">${e(product.name_ar)}</p>` : ''}
-        <p class="product-page-actions"><button class="menu-add-button" type="button" id="product-page-add" data-id="${e(product.id)}" data-name="${e(product.name || '')}" data-price="${e(Number(product.price) || 0)}" data-image="${e(product.image || '')}" data-variants="${e(variants)}">Add to cart</button> <a href="/menu.html#product-${e(product.id)}">View on full menu</a></p>
+        ${price ? `<p class="menu-item-price">${e(arabic ? price : price.replace(/^(?!QAR)/, 'QAR '))}</p>` : ''}
+        ${description ? `<p>${e(description)}</p>` : isBaklava(product) ? `<p>${arabic ? 'اسأل الفرع عن وزن العبوة وعدد القطع ومسببات الحساسية قبل الطلب.' : 'Ask your branch about pack weight, number of pieces and allergens before ordering.'}</p>` : ''}
+        ${!arabic && product.name_ar ? `<p lang="ar" dir="rtl">${e(product.name_ar)}</p>` : ''}
+        <p class="product-page-actions"><button class="menu-add-button" type="button" id="product-page-add" data-id="${e(product.id)}" data-name="${e(product.name || '')}" data-price="${e(Number(product.price) || 0)}" data-image="${e(image)}" data-variants="${e(variants)}">${arabic ? 'أضف إلى السلة' : 'Add to cart'}</button> <a href="/menu.html${suffix}#product-${e(product.id)}">${arabic ? 'عرض في القائمة' : 'View on full menu'}</a></p>
       </div>
     </article>
+    ${arabic ? `<section class="container seo-copy"><h2>معلومات الطلب</h2><p>للاستفسار عن المكونات ومسببات الحساسية ووقت التحضير، <a href="/contact.html?lang=ar">تواصل مع أقرب فرع</a>.</p></section>` : `
     <section class="container seo-copy"><h2>Order ${e(name)} in Doha</h2><p>Order ${e(name)} online from CATHAREi Bakery &amp; Sweets, or contact one of our branches in Qatar to ask about sizes, ingredients, allergens and preparation time: ${BRANCHES.map(([label, href]) => `<a href="${href}">${label}</a>`).join(', ')}.</p>${category ? `<p>Browse all <a href="${category.path}">${e(category.label.toLowerCase())} in Doha, Qatar</a> or the <a href="/menu.html">full menu</a>.</p>` : ''}
       <div lang="ar" dir="rtl"><h2>${e(product.name_ar || name)} في الدوحة، قطر</h2><p>اطلب ${e(product.name_ar || name)} من كاثاري للمخبوزات والحلويات عبر الموقع، أو تواصل مع أحد فروعنا في قطر للاستفسار عن الأحجام والمكونات ووقت التحضير.</p>${category ? `<a href="${category.path}">${category.ar} في قطر</a>` : ''}</div>
     </section>
     ${supportingLinks ? `<section class="container seo-copy" aria-label="Related menu and guides">${supportingLinks}</section>` : ''}
-    ${related.length ? `<section class="container"><h2>More ${e(category ? category.label.toLowerCase() : 'from our menu')}</h2><div class="menu-grid">${cards(related)}</div></section>` : ''}
+    `}
+    ${related.length ? `<section class="container"><h2>${arabic ? 'أصناف أخرى' : 'More ' + e(category ? category.label.toLowerCase() : 'from our menu')}</h2><div class="menu-grid">${cards(related, arabic ? 'ar' : 'en')}</div></section>` : ''}
     <script>document.getElementById('product-page-add').addEventListener('click', function (event) { var b = this.dataset; addToCart(event, b.id, b.name, Number(b.price), b.image, b.variants); });</script>
   </main>`;
   html = html.replace(/<main>[\s\S]*?<\/main>/, () => main);
@@ -152,7 +189,7 @@ function productPage(template, product, related) {
       ...(category ? [{ '@type': 'ListItem', position: 2, name: category.label, item: ORIGIN + category.path }] : []),
       { '@type': 'ListItem', position: category ? 3 : 2, name, item: ORIGIN + pagePath }
     ] },
-    { '@context': 'https://schema.org', ...pageEntity(ORIGIN + pagePath, name, metaDescription, ORIGIN + pagePath + '#product'), breadcrumb: { '@id': ORIGIN + pagePath + '#breadcrumb' } }
+    { '@context': 'https://schema.org', ...pageEntity(ORIGIN + pagePath, name, metaDescription, ORIGIN + pagePath + '#product', arabic ? 'ar-QA' : 'en-QA'), breadcrumb: { '@id': ORIGIN + pagePath + '#breadcrumb' } }
   ];
   return html.replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script></head>`);
 }
@@ -208,7 +245,7 @@ function registerCatalogueSeo(app, getDb, root) {
     if (baklava) {
       template = template.replace(/<main>[\s\S]*?<\/main>/, fs.readFileSync(path.join(root, 'templates/baklava-main.html'), 'utf8'));
       template = template.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
-      template = metadata(template, 'Baklava in Qatar | Prices, Boxes & Branches | CATHAREi', 'Browse CATHAREi baklava, current prices and pack descriptions. Find our Salwa Road, Al Wakrah and Al Kharaitiyat branches to arrange your order.', BAKLAVA_PATH);
+      template = metadata(template, 'Baklava in Qatar | Prices & Branches | CATHAREi', 'See the current price of CATHAREi baklava in Qatar. Ask our Salwa Road, Al Wakrah or Al Kharaitiyat branch about portions, gift packaging and pickup.', BAKLAVA_PATH);
       const breadcrumb = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: ORIGIN + '/' },
         { '@type': 'ListItem', position: 2, name: 'Arabic sweets', item: ORIGIN + '/navigation/Arabic_sweets.html' },
@@ -218,15 +255,22 @@ function registerCatalogueSeo(app, getDb, root) {
     }
     const grid = template.match(/<div\b[^>]*id="(?:product-grid|menu-content|luqaimat-products)"[^>]*>\s*(?:<!--[^]*?-->)?\s*<\/div>/);
     if (!grid) return next();
+    if (file !== 'menu.html' && !luq && !baklava) {
+      template = template.replace('<script src="/script.js">', '<script src="/catalogue-media.js"></script><script src="/menu-ar.js"></script><script src="/script.js">');
+    }
     getDb().all('SELECT * FROM products WHERE active = 1 ORDER BY name', [], (err, allProducts) => {
       const all = err ? [] : allProducts;
       const hasLuq = all.some(isLuqaimat);
       const category = grid[0].match(/data-category="([^"]+)"/)?.[1];
       const products = all.filter(product => luq ? isLuqaimat(product) : baklava ? isBaklava(product) : category ? product.category === category : grid[0].includes('data-type="featured"') ? product.featured === 1 : true);
       const arabicMenu = file === 'menu.html' && req.query?.lang === 'ar';
-      let content = products.length ? cards(products, arabicMenu ? 'ar' : 'en') : `<p>${arabicMenu ? 'القائمة غير متاحة حالياً. يرجى التواصل مع أحد الفروع للمساعدة.' : 'Menu details are currently unavailable. Please contact a branch for assistance.'}</p>`;
+      let content = products.length ? cards(products, req.query?.lang === 'ar' ? 'ar' : 'en', Boolean(category)) : `<p>${arabicMenu ? 'القائمة غير متاحة حالياً. يرجى التواصل مع أحد الفروع للمساعدة.' : 'Menu details are currently unavailable. Please contact a branch for assistance.'}</p>`;
       if (file === 'menu.html') content = `<div class="menu-grid">${content}</div>`;
       template = template.replace(grid[0], () => grid[0].replace('</div>', () => content + '</div>'));
+      if (file !== 'menu.html') template = catalogueDirection(template);
+      if (category === 'cakes' && all.some(item => item.category === 'special_cakes')) {
+        template = template.replace('</main>', '<section class="container seo-copy"><p><a href="/navigation/special_cakes.html">Browse special occasion cakes · كيك المناسبات</a></p></section></main>');
+      }
       if (!baklava && all.some(isBaklava) && (file === 'index.html' || file === 'menu.html' || category === 'arabic_sweets')) {
         template = template.replace('</main>', '<section class="container seo-copy"><p><a href="/baklava-qatar.html">Baklava in Qatar — products, prices and branches · بقلاوة في قطر</a></p></section></main>');
       }
@@ -288,7 +332,7 @@ function registerCatalogueSeo(app, getDb, root) {
         template = template.replace('</head>', `<link rel="alternate" hreflang="en-QA" href="${ORIGIN}/menu.html"><link rel="alternate" hreflang="ar-QA" href="${ORIGIN}/menu.html?lang=ar"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/menu.html"></head>`);
         template = template.replace(/<button class="dropdown-item" id="lang-(en|ar)"[^>]*>(.*?)<\/button>/g, (tag, lang, label) => `<a class="dropdown-item" id="lang-${lang}" href="/menu.html?lang=${lang}">${label}</a>`);
       }
-      res.send(template);
+      res.send(req.query?.lang === 'ar' ? arabicMenuLinks(template) : template);
     });
   });
   app.get('/menu/:slug', (req, res, next) => {
@@ -301,7 +345,7 @@ function registerCatalogueSeo(app, getDb, root) {
       const canonical = productPath(product);
       if (req.path !== canonical) return res.redirect(301, canonical + req.originalUrl.slice(req.path.length));
       const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 6);
-      res.send(productPage(fs.readFileSync(path.join(root, 'navigation/cakes.html'), 'utf8'), product, related));
+      res.send(productPage(fs.readFileSync(path.join(root, 'navigation/cakes.html'), 'utf8'), product, related, req.query?.lang === 'ar'));
     });
   });
 }

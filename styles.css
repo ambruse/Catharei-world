@@ -2090,6 +2090,11 @@ main {
 .hero-title-detail { display: block; font-family: var(--font-sans, sans-serif); font-size: clamp(1rem, 2.5vw, 1.6rem); letter-spacing: .04em; line-height: 1.5; margin-top: 12px; }
 .branch-details-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
 .branch-page .action-icons { margin-inline-end: 10px; }
+html[lang="ar"] .branch-page :is(.menu-hero h1, .branch-details-grid h2, .branch-details-grid .btn) {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  line-height: 1.5;
+}
 @media (max-width: 700px) { .branch-details-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Mobile refinement: existing components, palette and section order. */

@@ -5,11 +5,22 @@ const { execFileSync } = require('node:child_process');
 const { registerCatalogueSeo, productPath } = require('../catalogue-seo');
 const { inspectDocument, duplicateTitles, inspectSitemap, ORIGIN } = require('./lib/seo-quality.cjs');
 const { contentPaths } = require('../technical-seo');
+const { auditOptions, readSnapshot, catalogueFindings } = require('./lib/seo-catalogue.cjs');
+const { out, catalogue, sitemap: publishedSitemap } = auditOptions(process.argv.slice(2));
 const root = path.resolve(__dirname, '..');
 const dbPath = path.join(root, 'database.sqlite');
-const products = JSON.parse(execFileSync('python3', ['-c', 'import sqlite3,json,sys; db=sqlite3.connect("file:"+sys.argv[1]+"?mode=ro",uri=True); db.row_factory=sqlite3.Row; print(json.dumps([dict(r) for r in db.execute("SELECT * FROM products WHERE active=1 ORDER BY id")])); db.close()', dbPath], { encoding: 'utf8' }));
+const snapshot = catalogue && readSnapshot(catalogue, publishedSitemap);
+const products = snapshot ? snapshot.products : JSON.parse(execFileSync('python3', ['-c', 'import sqlite3,json,sys; db=sqlite3.connect("file:"+sys.argv[1]+"?mode=ro",uri=True); db.row_factory=sqlite3.Row; print(json.dumps([dict(r) for r in db.execute("SELECT * FROM products WHERE active=1 ORDER BY id")])); db.close()', dbPath], { encoding: 'utf8' }));
+// Mirror the two ORDER BY clauses used by the real handlers. The public
+// endpoint and the local fixture database do not guarantee the same order.
+const byId = [...products].sort((a, b) => a.id - b.id);
+const byName = [...products].sort((a, b) => Buffer.compare(Buffer.from(a.name || ''), Buffer.from(b.name || '')) || a.id - b.id);
 const handlers=[];
-registerCatalogueSeo({get:(routes,handler)=>handlers.push({routes,handler})},()=>({all:(sql,params,callback)=>callback(null,products)}),root);
+registerCatalogueSeo({get:(routes,handler)=>handlers.push({routes,handler})}, () => ({
+  all(sql, params, callback) {
+    callback(null, /ORDER BY name/i.test(sql) ? byName : byId);
+  }
+}), root);
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).filter(url=>!url.startsWith('/blog'));
 urls.push('/menu.html?lang=ar','/baklava-qatar.html','/luqaimat-qatar.html',...products.map(productPath));
@@ -77,11 +88,11 @@ for(const post of JSON.parse(fs.readFileSync(path.join(root,'posts.json'),'utf8'
  documents.set('/blog/'+post.slug, html.replace(/<main[\s\S]*?<\/main>/i, () => '<main><h1>' + require('../seo').escapeHtml(post.title) + '</h1><a href="/blog">Back to Blog Feed</a>' + post.body + '</main>'));
  rows.push({url:'/blog/'+post.slug,title:post.title+' | CATHAREi',description:post.desc,canonical:'https://www.catharei.com/blog/'+post.slug,h1:post.title,schema:schemaTypes(html),robots:'indexable source'});
 }
-const out=path.join(root,'docs/seo');fs.mkdirSync(out,{recursive:true});
+
 const cell=value=>String(value).replace(/\|/g,'\\|').replace(/\n/g,' ');
 const { canonicalRedirect } = require('../technical-seo');
 const qualityPages = [...documents].map(([url, html]) => inspectDocument({url, html, ...responses.get(url)}));
-const findings = [...qualityPages.flatMap(page => page.findings), ...duplicateTitles(qualityPages)];
+const findings = [...catalogueFindings(products), ...qualityPages.flatMap(page => page.findings), ...duplicateTitles(qualityPages)];
 // Exercise the real sitemap handler against the same read-only catalogue snapshot.
 let sitemapBody = '', sitemapStatus = 200;
 const sitemapResponse = {status(code){sitemapStatus=code;return this},set(){return this},type(){return this},send(body){sitemapBody=body;return this}};
@@ -129,11 +140,11 @@ if (unresolved.length) failures.push('Unresolved internal source destinations: '
 findings.push(...orphans.map(url => ({url,code:'orphan',detail:'Unreachable from homepage HTML links'})));
 findings.push(...unresolved.map(item => ({url:item.source,code:'internal-destination',detail:item.destination})));
 for (const finding of findings) if (finding.severity !== 'warning') failures.push(`${finding.url} [${finding.code}] ${finding.detail}`);
-fs.writeFileSync(path.join(out,'INTERNAL-LINKS.md'),'# Internal link inventory\n\nSource/handler graph using the local active catalogue. Depth counts HTML anchor hops from the homepage, including navigation and footer links. This is not a live HTTP crawl. Fragment targets and external destinations are not validated.\n\n'+`Indexable routes: ${indexable.length}. Unreachable indexable routes: ${orphans.length}. Unresolved source destinations: ${unresolved.length}.\n\n`+'| URL | Homepage depth | Outgoing content destinations |\n| --- | --- | --- |\n'+rows.map(row=>'| '+[row.url,depth.get(row.url) ?? 'Unreachable',[...(links.get(row.url)||[])].join(', ')].map(cell).join(' | ')+' |').join('\n')+'\n');
+fs.writeFileSync(path.join(out,'INTERNAL-LINKS.md'),'# Internal link inventory\n\nSource/handler graph using the selected catalogue snapshot. Depth counts HTML anchor hops from the homepage, including navigation and footer links. This is not a live HTTP crawl. Fragment targets and external destinations are not validated.\n\n'+`Indexable routes: ${indexable.length}. Unreachable indexable routes: ${orphans.length}. Unresolved source destinations: ${unresolved.length}.\n\n`+'| URL | Homepage depth | Outgoing content destinations |\n| --- | --- | --- |\n'+rows.map(row=>'| '+[row.url,depth.get(row.url) ?? 'Unreachable',[...(links.get(row.url)||[])].join(', ')].map(cell).join(' | ')+' |').join('\n')+'\n');
 fs.writeFileSync(path.join(out,'SOCIAL-METADATA.md'),'# Social metadata inventory\n\nGenerated from source templates and catalogue/article metadata output. All listed pages are checked for Open Graph and Twitter/X titles, descriptions, image descriptions and sharing URL agreement with the canonical. Actual platform previews are NOT VERIFIED.\n\n| URL | Image | Image description | Card |\n| --- | --- | --- | --- |\n'+social.map(row=>'| '+[row.url,row.image,row.alt,row.card].map(cell).join(' | ')+' |').join('\n')+'\n');
-fs.writeFileSync(path.join(out,'METADATA-INVENTORY.md'),'# Metadata inventory\n\nGenerated from current templates and real catalogue handlers using the local active-product snapshot. Blog article metadata is covered by seo.js and posts.json. Live deployment and Google indexing are NOT VERIFIED.\n\n| URL | Title | Description | Canonical | H1 | Robots |\n| --- | --- | --- | --- | --- | --- |\n'+rows.map(r=>'| '+[r.url,r.title,r.description,r.canonical,r.h1,r.robots].map(cell).join(' | ')+' |').join('\n')+'\n');
+fs.writeFileSync(path.join(out,'METADATA-INVENTORY.md'),'# Metadata inventory\n\nGenerated from current templates and real catalogue handlers using the selected catalogue snapshot. Blog article metadata is covered by seo.js and posts.json. Live deployment and Google indexing are NOT VERIFIED.\n\n| URL | Title | Description | Canonical | H1 | Robots |\n| --- | --- | --- | --- | --- | --- |\n'+rows.map(r=>'| '+[r.url,r.title,r.description,r.canonical,r.h1,r.robots].map(cell).join(' | ')+' |').join('\n')+'\n');
 fs.writeFileSync(path.join(out,'STRUCTURED-DATA.md'),'# Structured data inventory\n\nJSON syntax checked in actual generated HTML. Types listed include nested entities. Google Rich Results Test and eligibility are NOT VERIFIED. Variant offers remain omitted when no individually selectable variant URL exists.\n\n| URL | Types |\n| --- | --- |\n'+rows.map(r=>`| ${r.url} | ${r.schema} |`).join('\n')+'\n');
-const report = {generatedAt:new Date().toISOString(),mode:'source-and-handler',origin:ORIGIN,pages:rows.length,sitemap:{status:sitemapStatus,urls:sitemapQuality.locations.length},linkGraph:{indexable:indexable.length,orphans:orphans.length,unresolved:unresolved.length},findings,failures:[...new Set(failures)],limitations:['Not a live HTTP or browser crawl','HTML checks use repository tag conventions','Empty alt attributes are allowed for decorative images; semantic accuracy requires review','Article body assembly is a source projection; integration tests cover actual server routing','No Google indexing, rich-result eligibility, analytics or field performance verification']};
+const report = {generatedAt:new Date().toISOString(),mode:'source-and-handler',catalogue:snapshot?.evidence || {source:'local-sqlite',products:products.length},origin:ORIGIN,pages:rows.length,sitemap:{status:sitemapStatus,urls:sitemapQuality.locations.length},linkGraph:{indexable:indexable.length,orphans:orphans.length,unresolved:unresolved.length},findings,failures:[...new Set(failures)],limitations:['Not a live HTTP or browser crawl','HTML checks use repository tag conventions','Empty alt attributes are allowed for decorative images; semantic accuracy requires review','Article body assembly is a source projection; integration tests cover actual server routing','No Google indexing, rich-result eligibility, analytics or field performance verification']};
 fs.writeFileSync(path.join(out,'AUDIT-RESULTS.json'), JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify({pages:report.pages,sitemap:report.sitemap,failures:report.failures},null,2));
+console.log(JSON.stringify({out,catalogue:report.catalogue,pages:report.pages,sitemap:report.sitemap,warnings:findings.filter(f=>f.severity==='warning').length,failures:report.failures},null,2));
 if(failures.length)process.exitCode=1;

@@ -39,7 +39,11 @@ test('mobile refinements preserve all page metadata, heading text, schema and an
   for (const page of inventory.basePages) {
     const current = protectedContent(fs.readFileSync(path.join(root, page.file), 'utf8'));
     for (const key of ['title', 'meta', 'canonical', 'schema', 'headings', 'analytics']) {
-      assert.deepEqual(current[key], seoApproved.pages[page.file]?.[key] ?? page.protectedContent[key], `${page.file}: protected ${key} changed`);
+      const expected = seoApproved.pages[page.file]?.[key] ?? page.protectedContent[key];
+      // Git normalizes template CRLF in clean checkouts. Compare every inline
+      // tracking script, in order, with only that line-ending conversion.
+      const normalized = value => key === 'analytics' ? value.map(tag => tag.replace(/\r\n/g, '\n')) : value;
+      assert.deepEqual(normalized(current[key]), normalized(expected), `${page.file}: protected ${key} changed`);
     }
   }
 });

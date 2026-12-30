@@ -167,7 +167,8 @@ test('placeholder product imagery is not advertised as an actual product photo',
     assert.equal(nodes.find(node=>node['@type']==='Product').image,undefined);
     assert.match(body, /property="og:image" content="https:\/\/www.catharei.com\/images\/misc\/Catharei_logo.webp"/);
     assert.match(body, /name="twitter:image:alt" content="CATHAREi Bakery &amp; Sweets logo"/);
-    if(image) assert.ok(body.includes(`src="${image}"`), 'Existing visible image preserved');
+    assert.match(body, /<img class="product-page-img"[^>]+src="\/images\/misc\/Catharei_logo.webp" alt=""/);
+    if (image) assert.ok(!body.includes(image), 'No placeholder requests from markup or cart');
     assert.match(body,/id="product-page-add"/);
   }
 });
@@ -179,4 +180,54 @@ test('real local and CDN product photos remain in Product and social metadata', 
     assert.equal(nodes.find(node=>node['@type']==='Product').image,expected);
     assert.ok(body.includes(`property="og:image" content="${expected}"`));
   }
+});
+
+test('Arabic menu links and product actions retain language without changing canonical product identity', () => {
+  const row = { id: 9, name: 'Baklava', description: 'T', price: 95, category: 'arabic_sweets' };
+  const menu = render('/menu.html?lang=ar', [row]).body;
+  assert.equal(menu.match(/href="\/menu\/baklava-9\?lang=ar"/g).length, 2);
+  assert.doesNotMatch(menu, /<a [^>]*href="\/menu.html"/);
+  const ar = render('/menu/baklava-9?lang=ar', [row, products[0]]).body;
+  for (const value of ['<html lang="ar" dir="rtl">', '<h1>بقلاوة</h1>', 'أضف إلى السلة', '/menu.html?lang=ar#product-9', '/menu/pistachio-baklava-1?lang=ar', 'rel="canonical" href="https://www.catharei.com/menu/baklava-9"']) assert.ok(ar.includes(value), value);
+  assert.doesNotMatch(ar, /hreflang=/);
+  assert.match(ar, /"inLanguage":"ar-QA"/);
+  const en = render('/menu/baklava-9', [row]).body;
+  assert.doesNotMatch(en, /<p>T<|– T\.|"description":"T"/);
+  assert.match(en, /QAR 95\.00/);
+  assert.match(render('/menu/baklava-9', [{ ...row, description: 'New pack' }]).body, /New pack/);
+});
+
+test('special cake cross-link requires inventory and the menu preloads its real stage image', () => {
+  const href = 'href="/navigation/special_cakes.html"';
+  assert.ok(!render('/navigation/cakes.html').body.includes(href));
+  assert.ok(render('/navigation/cakes.html', [...products, {id: 8, category: 'special_cakes', name: 'Wedding'}]).body.includes(href));
+  assert.ok(render('/menu.html').body.includes('rel="preload" href="/images/background/backgorund.webp"'));
+});
+
+test('the luqaimat guide identifies the source, spelling, Arabic menu and inventory slot', () => {
+  const post = require('../posts.json').find(post => post.slug === 'history-of-luqaimat');
+  for (const value of ['luqimat', 'visitqatar.com/intl-en/about-qatar/traditions/ramadan', '/menu.html?lang=ar', '<!-- luqaimat-link -->']) assert.ok(post.body.includes(value));
+});
+
+test('category cards reserve the same media area before and after enhancement', () => {
+  const html = render('/navigation/cakes.html', [{...products[1], image: '/images/cake.webp'}]).body;
+  assert.match(html, /id="product-2"><div class="menu-product-media"><img/);
+  assert.match(html, /class="menu-item-actions"><a href="\/menu\/cake-2"/);
+});
+
+test('category direction follows the explicit language then saved preference before paint', () => {
+  const head = render('/navigation/cakes.html').body.split('</head>')[0];
+  const boot = [...head.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m => m[1].includes('catharei-lang'));
+  for (const [search, saved, expected] of [['?lang=en','ar','ltr'], ['','ar','rtl'], ['?lang=ar','en','rtl']]) {
+    const document = {documentElement:{dir:'ltr'}};
+    require('node:vm').runInNewContext(boot[1], {URLSearchParams, document, location:{search}, localStorage:{getItem:()=>saved}});
+    assert.equal(document.documentElement.dir, expected);
+  }
+});
+
+test('baklava copy distinguishes the observed price from unconfirmed pack sizes', () => {
+  const html = render('/baklava-qatar.html', [{id:9,name:'Baklava',description:'T',price:95}]).body;
+  assert.match(html, /QAR 95\.00/);
+  assert.match(html, /ask your branch about the pack weight/);
+  assert.doesNotMatch(html, /pack descriptions|>T</);
 });

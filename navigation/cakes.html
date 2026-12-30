@@ -219,11 +219,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <!-- Product Listing -->
-  <main><nav class="container seo-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Cakes in Doha, Qatar</nav>
+  <main><nav class="container seo-breadcrumb" aria-label="Breadcrumb"><a href="/" data-i18n="nav.home">Home</a> / <span data-i18n="cat.cakesCrumb">Cakes in Doha, Qatar</span></nav>
     <section class="menu-hero">
-      <h1>Cakes in Doha, Qatar</h1>
-      <p data-i18n="cat.cakesDesc">Classic recipes, premium ingredients, timeless flavor.</p>
+      <h1 data-ar="كيك في الدوحة، قطر">Cakes in Doha, Qatar</h1>
+      <p data-ar="قارن نكهات الكيك وأسعاره، واختر الحجم إن توفّر، أو اسأل الفرع عن تصميم خاص.">Compare cake flavours and prices. Select a size where available, or ask a branch about a special design.</p>
     </section>
+    <script>
+      // Apply the heading before the larger storefront script and product images load.
+      if (document.documentElement.lang === 'ar') {
+        document.querySelectorAll('.menu-hero [data-ar]').forEach(el => { el.textContent = el.dataset.ar; });
+      }
+    </script>
 
     <div class="menu-container" style="margin-top: 50px;">
       <div class="menu-grid" id="product-grid" data-category="cakes"></div>

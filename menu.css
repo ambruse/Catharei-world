@@ -289,6 +289,11 @@ body.has-product-open .site-header { opacity: 0; pointer-events: none; }
 .category-page .menu-hero::after { content: 'CATHAREi · THE EDIBLE COLLECTION'; display: block; margin: 28px auto 0; color: var(--menu-gold); font-size: .64rem; font-weight: 600; letter-spacing: .22em; }
 .category-page .menu-hero h1 { position: relative; margin: 0 auto 24px; color: var(--menu-ivory); font-size: clamp(3.8rem,9vw,8rem); font-weight: 400; letter-spacing: -.055em; line-height: .88; text-transform: none !important; }
 .category-page .menu-hero p { position: relative; max-width: 540px; color: var(--menu-muted); line-height: 1.8; }
+html[lang="ar"] .category-page :is(.menu-hero h1, .seo-breadcrumb, .menu-add-button) {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  line-height: 1.35;
+}
 .category-page .menu-container { max-width: 1380px; margin-top: 0 !important; margin-bottom: 130px; padding-inline: clamp(24px,6vw,86px); }
 .category-page .seo-copy, .category-page .section-padding[lang="ar"] { padding-block: 60px 90px; color: #777168; font-size: .84rem; }
 .category-page .seo-copy h2, .category-page .section-padding[lang="ar"] h2 { color: #9e8f6b; font-family: var(--font-sans); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; }

@@ -11,13 +11,7 @@
     cakes: { en: 'Cakes', ar: 'كيك', tone: '178, 132, 97', description: 'Contemporary cakes with composed layers, elegant finishes and a balance of texture and sweetness.' },
   };
 
-  const fallbackImages = [
-    '/images/products/1775115029250-903191392.webp',
-    '/images/products/1775125327728-831885018.webp',
-    '/images/products/1775125336887-558730937.webp',
-    '/images/products/1775138850586-203824645.webp',
-    '/images/products/1775146563418-538236780.webp'
-  ];
+  const media = window.cathareiMedia;
 
   let products = [];
   let activeCategory = 'all';
@@ -66,14 +60,8 @@
     updateHeading(activeCategory);
   }
   const escapeHTML = value => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
-  const safeImage = (value, index = 0) => {
-    const image = String(value || '');
-    if (/^\/images\/[a-zA-Z0-9_ /.-]+\.(webp|png|jpe?g)$/i.test(image)) return image;
-    if (/^https:\/\//i.test(image) && !/via\.placeholder\.com/i.test(image)) return image;
-    return fallbackImages[index % fallbackImages.length];
-  };
   const titleFor = product => isArabic() && product.name_ar ? product.name_ar : product.name;
-  const descriptionFor = product => isArabic() && product.description_ar ? product.description_ar : (product.description || text('Handcrafted daily by CATHAREi.', 'يُحضّر يومياً في كاثاري.'));
+  const descriptionFor = product => isArabic() && product.description_ar ? product.description_ar : (product.description?.trim() === 'T' || !product.description ? text('Ask a branch about portions and ingredients.', 'اسأل الفرع عن الكمية والمكونات.') : product.description);
   // Mirrors productPath() in catalogue-seo.js.
   const productPath = product => `/menu/${String(product.name || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'item'}-${encodeURIComponent(product.id)}`;
   const categoryLabel = id => (categoryMeta[id] || categoryMeta.all)[isArabic() ? 'ar' : 'en'];
@@ -102,10 +90,10 @@
     return `
       <article class="menu-item${index % 4 === 1 ? ' is-break-frame' : ''}" id="product-${escapeHTML(product.id)}" data-product-id="${escapeHTML(product.id)}" data-category="${escapeHTML(product.category)}" tabindex="0" aria-label="${escapeHTML(text(`Open ${title} details`, `عرض تفاصيل ${title}`))}">
         <div class="menu-product-media">
-          <img loading="${index < 6 ? 'eager' : 'lazy'}" decoding="async" width="560" height="700" src="${escapeHTML(safeImage(product.image, index))}" alt="${escapeHTML(title)}">
+          <img loading="${index < 6 ? 'eager' : 'lazy'}" decoding="async" width="560" height="700" ${media.attributes(product.image, title)}>
         </div>
         <div class="menu-item-info">
-          <h3 class="menu-item-name"><a href="${escapeHTML(productPath(product))}">${escapeHTML(title)}</a></h3>
+          <h3 class="menu-item-name"><a href="${escapeHTML(productPath(product) + (isArabic() ? '?lang=ar' : ''))}">${escapeHTML(title)}</a></h3>
           <p class="menu-item-price">${escapeHTML(priceFor(product))}</p>
           <p class="menu-item-desc">${escapeHTML(description)}</p>
           <div class="menu-item-actions">
@@ -136,7 +124,7 @@
       card.querySelector('.menu-add-button').addEventListener('click', event => {
         event.stopPropagation();
         const variantsData = typeof product.variants === 'string' ? product.variants : (product.variants ? JSON.stringify(product.variants) : '');
-        addToCart(event, String(product.id), product.name, Number(product.price || 0), product.image || '', variantsData);
+        addToCart(event, String(product.id), product.name, Number(product.price || 0), media.photo(product.image), variantsData);
       });
       card.addEventListener('click', event => { if (!event.target.closest('button, a')) openProduct(product, card); });
       card.addEventListener('keydown', event => { if ((event.key === 'Enter' || event.key === ' ') && event.target === card) { event.preventDefault(); openProduct(product, card); } });
@@ -149,7 +137,7 @@
   function buildConstellation() {
     const holder = document.getElementById('menu-constellation');
     const featured = products.slice(0, 4);
-    holder.innerHTML = featured.map((product, index) => `<button class="constellation-product" type="button" data-product-id="${escapeHTML(product.id)}" aria-label="${escapeHTML(text(`Explore ${titleFor(product)}`, `اكتشف ${titleFor(product)}`))}"><img src="${escapeHTML(safeImage(product.image, index))}" alt=""></button>`).join('');
+    holder.innerHTML = featured.map(product => `<button class="constellation-product" type="button" data-product-id="${escapeHTML(product.id)}" aria-label="${escapeHTML(text(`Explore ${titleFor(product)}`, `اكتشف ${titleFor(product)}`))}"><img ${media.attributes(product.image, '', '240px')}></button>`).join('');
     holder.querySelectorAll('.constellation-product').forEach(node => {
       const product = products.find(item => String(item.id) === node.dataset.productId);
       node.addEventListener('click', () => openProduct(product, document.getElementById(`product-${product.id}`), undefined, node));
@@ -286,7 +274,7 @@
     if (!product) { section.hidden = true; return; }
     section.hidden = false;
     section.innerHTML = `<article class="signature-story" tabindex="0" data-product-id="${escapeHTML(product.id)}">
-      <div class="signature-story-media"><img loading="lazy" width="760" height="760" src="${escapeHTML(safeImage(product.image, Number(product.id)))}" alt="${escapeHTML(titleFor(product))}"></div>
+      <div class="signature-story-media"><img loading="lazy" width="760" height="760" ${media.attributes(product.image, titleFor(product), '(max-width: 760px) 94vw, 640px')}></div>
       <div class="signature-story-copy"><p class="menu-kicker">${text('CATHAREi signature', 'من إبداعات كاثاري')}</p><h3 id="signature-title">${escapeHTML(titleFor(product))}</h3><p>${escapeHTML(descriptionFor(product))}</p><span class="signature-story-price">${escapeHTML(priceFor(product))}</span></div>
     </article>`;
     const story = section.querySelector('.signature-story');
@@ -325,7 +313,7 @@
   function detailMarkup(product) {
     return `<div class="product-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title">
       <button class="product-detail-close" type="button" aria-label="${text('Close product details', 'إغلاق تفاصيل المنتج')}"><i class=ui-icon data-icon=close aria-hidden=true></i></button>
-      <div class="product-detail-media"><img src="${escapeHTML(safeImage(product.image, Number(product.id)))}" alt="${escapeHTML(titleFor(product))}"></div>
+      <div class="product-detail-media"><img ${media.attributes(product.image, titleFor(product), '(max-width: 760px) 94vw, 640px')}></div>
       <div class="product-detail-content"><p class="product-detail-category">${escapeHTML(categoryLabel(product.category))}</p><h2 id="detail-title">${escapeHTML(titleFor(product))}</h2><p class="product-detail-description">${escapeHTML(descriptionFor(product))}</p><p class="product-detail-price">${escapeHTML(priceFor(product))}</p><button class="product-detail-add" type="button">${text('Add to cart', 'أضف إلى السلة')}</button><p class="product-detail-note">${text('Prepared by CATHAREi. Contact your nearest boutique for ingredient and allergen guidance.', 'من تحضير كاثاري. تواصل مع أقرب فرع للاستفسار عن المكونات ومسببات الحساسية.')}</p></div>
     </div>`;
   }
@@ -362,7 +350,7 @@
     detail.querySelector('.product-detail-close').addEventListener('click', closeProduct);
     detail.querySelector('.product-detail-add').addEventListener('click', event => {
       const variantsData = typeof product.variants === 'string' ? product.variants : (product.variants ? JSON.stringify(product.variants) : '');
-      addToCart(event, String(product.id), product.name, Number(product.price || 0), product.image || '', variantsData);
+      addToCart(event, String(product.id), product.name, Number(product.price || 0), media.photo(product.image), variantsData);
     });
     detail.addEventListener('pointermove', event => {
       if (!finePointer.matches) return;
@@ -405,7 +393,7 @@
     const entry = document.createElement('div');
     entry.className = 'menu-entry';
     entry.setAttribute('aria-hidden', 'true');
-    entry.innerHTML = `<span class="menu-entry-word">${categoryLabel('savories')}</span><span class="menu-entry-word">${categoryLabel('arabic_sweets')}</span><span class="menu-entry-word">${categoryLabel('cakes')}</span><span class="menu-entry-word">${text('Celebrations', 'مناسبات')}</span><img class="menu-entry-product" src="${escapeHTML(safeImage(products[0]?.image,0))}" alt="">`;
+    entry.innerHTML = `<span class="menu-entry-word">${categoryLabel('savories')}</span><span class="menu-entry-word">${categoryLabel('arabic_sweets')}</span><span class="menu-entry-word">${categoryLabel('cakes')}</span><span class="menu-entry-word">${text('Celebrations', 'مناسبات')}</span><img class="menu-entry-product" ${media.attributes(products[0]?.image, '', '480px')}>`;
     document.body.appendChild(entry);
     setTimeout(() => entry.remove(), 1550);
     try { sessionStorage.setItem('catharei-menu-reveal', 'seen'); } catch {}
@@ -453,7 +441,7 @@
       const response = await fetch('/api/products');
       if (!response.ok) throw new Error('Menu request failed');
       products = (await response.json()).filter(product => product.active !== 0).map(window.cathareiArabicCatalogue.localize);
-      if (!products.length) throw new Error('No menu products returned');
+      if (!products.length || !media) throw new Error('Menu enhancement unavailable');
       showEntry();
       buildRail();
       renderProducts();

@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-30T15:23:50.984Z",
+  "mode": "source-and-handler",
+  "catalogue": {
+    "source": "local-sqlite",
+    "products": 10
+  },
+  "origin": "https://www.catharei.com",
+  "pages": 35,
+  "sitemap": {
+    "status": 200,
+    "urls": 32
+  },
+  "linkGraph": {
+    "indexable": 32,
+    "orphans": 0,
+    "unresolved": 0
+  },
+  "findings": [
+    {
+      "url": "/menu/variant-test-cake-36",
+      "code": "placeholder-product-image",
+      "detail": "Catalogue photograph is a placeholder",
+      "severity": "warning"
+    },
+    {
+      "url": "/menu/variant-test-cake-36",
+      "code": "incomplete-product-description",
+      "detail": "Confirm product copy and pack details with the catalogue owner",
+      "severity": "warning"
+    },
+    {
+      "url": "/menu/variant-test-cake-37",
+      "code": "missing-product-image",
+      "detail": "No product photograph in catalogue",
+      "severity": "warning"
+    },
+    {
+      "url": "/menu/variant-test-cake-37",
+      "code": "unverified-product-price",
+      "detail": "Confirm base price or enabled size prices before publishing",
+      "severity": "warning"
+    },
+    {
+      "url": "/menu/hot-cheese-kunafa-38",
+      "code": "placeholder-product-image",
+      "detail": "Catalogue photograph is a placeholder",
+      "severity": "warning"
+    },
+    {
+      "url": "/menu/pistachio-baklava-1kg-box-39",
+      "code": "placeholder-product-image",
+      "detail": "Catalogue photograph is a placeholder",
+      "severity": "warning"
+    },
+    {
+      "url": "/menu/date-maamoul-12-pcs-40",
+      "code": "placeholder-product-image",
+      "detail": "Catalogue photograph is a placeholder",
+      "severity": "warning"
+    },
+    {
+      "url": "/menu/basbousa-slice-41",
+      "code": "placeholder-product-image",
+      "detail": "Catalogue photograph is a placeholder",
+      "severity": "warning"
+    },
+    {
+      "url": "/menu/zaatar-manakeesh-42",
+      "code": "placeholder-product-image",
+      "detail": "Catalogue photograph is a placeholder",
+      "severity": "warning"
+    },
+    {
+      "url": "/menu/spinach-fatayer-dozen-43",
+      "code": "placeholder-product-image",
+      "detail": "Catalogue photograph is a placeholder",
+      "severity": "warning"
+    },
+    {
+      "url": "/menu/variant-test-cake-37",
+      "code": "duplicate-title",
+      "detail": "Same title as /menu/variant-test-cake-36"
+    }
+  ],
+  "failures": [
+    "/menu/variant-test-cake-37 [duplicate-title] Same title as /menu/variant-test-cake-36"
+  ],
+  "limitations": [
+    "Not a live HTTP or browser crawl",
+    "HTML checks use repository tag conventions",
+    "Empty alt attributes are allowed for decorative images; semantic accuracy requires review",
+    "Article body assembly is a source projection; integration tests cover actual server routing",
+    "No Google indexing, rich-result eligibility, analytics or field performance verification"
+  ]
+}

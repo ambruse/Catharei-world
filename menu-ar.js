@@ -1,4 +1,4 @@
-// Arabic fallback copy for the public catalogue captured 2026-11-01.
+// Arabic fallback copy for the public catalogue, rechecked 2026-12-30.
 // Explicit admin translations win; changed source descriptions are never silently reused.
 (function (root) {
   const entries = {
@@ -29,7 +29,7 @@
   },
   "Baklava": {
     "name": "بقلاوة",
-    "description": "تواصل مع الفرع للاستفسار عن تفاصيل هذا الصنف.",
+    "description": "اسأل الفرع عن وزن العبوة وعدد القطع ومسببات الحساسية قبل الطلب.",
     "sourceDescription": "T"
   },
   "Eclair Bites": {
@@ -360,13 +360,19 @@
   "London Cake": {
     "name": "كيك لندن",
     "description": "كيك لندن الطري، بطابع بريطاني كلاسيكي ومذاق غني ومتوازن. مناسب للاحتفالات وشاي العصر أو للاستمتاع بقطعة حلوة.",
-    "sourceDescription": "London Cake â€“ A Taste of London in Every Bite\r\n\r\nIndulge in our delicious London Cake, freshly baked to bring a touch of classic British charm to your table. Soft, moist, and beautifully crafted, every bite offers a delightful balance of rich flavor and sweetness. Perfect for celebrations, afternoon tea, or simply treating yourself to something special.\r\n\r\nâœ¨ Freshly baked â€¢ Soft & delicious â€¢ Perfect for every occasion"
+    "sourceDescription": "London Cake – A Taste of London in Every Bite\r\n\r\nIndulge in our delicious London Cake, freshly baked to bring a touch of classic British charm to your table. Soft, moist, and beautifully crafted, every bite offers a delightful balance of rich flavor and sweetness. Perfect for celebrations, afternoon tea, or simply treating yourself to something special.\r\n\r\n✨ Freshly baked • Soft & delicious • Perfect for every occasion"
   }
 };
   function localize(product) {
+    if (!Object.prototype.hasOwnProperty.call(entries, product.name)) return product;
     const copy = entries[product.name];
-    if (!copy) return product;
-    return { ...product, name_ar: product.name_ar || copy.name, description_ar: product.description_ar || (String(product.description || '') === copy.sourceDescription ? copy.description : '') };
+    const normalize = value => String(value || '').replace(/\r\n/g, '\n');
+    const matches = normalize(product.description) === normalize(copy.sourceDescription);
+    return {
+      ...product,
+      name_ar: product.name_ar || copy.name,
+      description_ar: product.description_ar || (matches ? copy.description : '')
+    };
   }
   if (typeof module === 'object' && module.exports) module.exports = { localize };
   else root.cathareiArabicCatalogue = { localize };

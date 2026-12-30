@@ -18,6 +18,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-NQ5NWZC4');</script>
 <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
+  <script>
+    // Place the branch map on the correct side before the first paint.
+    try {
+      const choice = new URLSearchParams(location.search).get('lang');
+      if (choice === 'ar' || (choice !== 'en' && localStorage.getItem('catharei-lang') === 'ar')) {
+        document.documentElement.dir = 'rtl';
+        document.documentElement.lang = 'ar';
+      }
+    } catch { /* Use the English source when preferences are unavailable. */ }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CATHAREi Al Wakrah | Bakery, Sweets &amp; Cakes</title>
   <meta name="description" content="Visit CATHAREi Bakery &amp; Sweets at 720, Al Wakrah. Browse the current menu, call +974 4007 5555 and get directions to the branch.">
@@ -216,25 +226,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <main class="menu-page">
     <section class="menu-hero" style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('../images/hero/hero-sweets.webp') center/cover;">
       <div class="container" style="text-align: center;">
-        <h1 style="font-family: var(--font-serif); font-size: 3rem; color: var(--color-accent); margin-bottom: 20px;">CATHAREi Bakery - Al Wakrah</h1>
-        <p style="font-size: 1.2rem; color: #fff; max-width: 600px; margin: 0 auto;">Explore our menu and visit this branch</p>
+        <h1 data-ar="مخبز كاثاري في الوكرة" style="font-family: var(--font-serif); font-size: 3rem; color: var(--color-accent); margin-bottom: 20px;">CATHAREi Bakery - Al Wakrah</h1>
+        <p data-ar="للاستفسار عن توفر الأصناف وإمكانية استلام الطلب من فرع الوكرة، اتصلوا على ٤٠٠٧٥٥٥٥." style="font-size: 1.2rem; color: #fff; max-width: 600px; margin: 0 auto;">Call +974 4007 5555 to ask the Al Wakrah team about availability and pickup options.</p>
       </div>
     </section>
+    <script>
+      // Apply the heading before the larger storefront script and product images load.
+      if (document.documentElement.lang === 'ar') {
+        document.querySelectorAll('.menu-hero [data-ar]').forEach(el => { el.textContent = el.dataset.ar; });
+      }
+    </script>
 
     <div class="container" style="max-width: 1000px; margin: 60px auto; padding: 0 20px;">
       <div class="branch-details-grid">
         <div style="line-height: 1.8; font-size: 1.1rem; color: #ccc;">
-          <h2 style="font-family: var(--font-serif); color: var(--color-accent); font-size: 2rem; margin-bottom: 20px;">Visit Our Al Wakrah Branch</h2>
-          <p style="margin-bottom: 20px;">Visit CATHAREi in Al Wakrah for cakes, sweets and savouries. Browse the current menu before your visit, then call this branch to confirm the items, quantities and collection time you need.</p>
+          <h2 data-i18n="branch.wakrahVisit" style="font-family: var(--font-serif); color: var(--color-accent); font-size: 2rem; margin-bottom: 20px;">Visit Our Al Wakrah Branch</h2>
+          <p data-i18n="branch.visit" style="margin-bottom: 20px;">Visit CATHAREi in Al Wakrah for cakes, sweets and savouries. Browse the current menu before your visit, then call this branch to confirm the items, quantities and collection time you need.</p>
           <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
-            <li style="margin-bottom: 15px;"><strong><i class=ui-icon data-icon=pin aria-hidden=true></i> Address:</strong> 720, Al Wakrah</li>
-            <li style="margin-bottom: 15px;"><strong><i class=ui-icon data-icon=pin aria-hidden=true></i> Plus Code:</strong> 5H7W+FW Al Wakrah</li>
-            <li style="margin-bottom: 15px;"><strong><i class=ui-icon data-icon=clock aria-hidden=true></i> Hours:</strong> Please contact the branch to confirm today’s hours.</li>
-            <li style="margin-bottom: 15px;"><strong><i class=ui-icon data-icon=phone aria-hidden=true></i> Phone:</strong> <a class="contact-link" href="tel:+97440075555" dir="ltr">+974 4007 5555</a></li>
+            <li style="margin-bottom: 15px;"><strong><i class=ui-icon data-icon=pin aria-hidden=true></i> <span data-i18n="branch.address">Address:</span></strong> <span data-i18n="branch.wakrahAddress">720, Al Wakrah</span></li>
+            <li style="margin-bottom: 15px;"><strong><i class=ui-icon data-icon=pin aria-hidden=true></i> <span data-i18n="branch.plusCode">Plus Code:</span></strong> <bdi dir="ltr">5H7W+FW Al Wakrah</bdi></li>
+            <li style="margin-bottom: 15px;"><strong><i class=ui-icon data-icon=clock aria-hidden=true></i> <span data-i18n="branch.hours">Hours:</span></strong> <span data-i18n="branch.confirm">Please contact the branch to confirm today’s hours.</span></li>
+            <li style="margin-bottom: 15px;"><strong><i class=ui-icon data-icon=phone aria-hidden=true></i> <span data-i18n="branch.phone">Phone:</span></strong> <a class="contact-link" href="tel:+97440075555" dir="ltr">+974 4007 5555</a></li>
           </ul>
-          <a href="https://maps.app.goo.gl/ahWNVCNotAK1U8L78" target="_blank" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 40px; margin-right: 15px;">Get Directions</a>
-          <a href="/menu.html" class="btn btn-outline" style="font-size: 1.1rem; padding: 15px 40px;">Order Online</a>
-          <p style="margin-top: 20px; font-size: 0.95rem; color: #aaa;" dir="rtl">تصفح قائمة كاثاري للكيك والحلويات، وتواصل مع الفرع للاستفسار عن الأصناف والأسعار وتفاصيل طلبك.</p>
+          <a href="https://maps.app.goo.gl/ahWNVCNotAK1U8L78" target="_blank" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 40px; margin-inline-end: 15px;" data-i18n="branch.directions">Get Directions</a>
+          <a href="/menu.html" class="btn btn-outline" style="font-size: 1.1rem; padding: 15px 40px;" data-i18n="branch.order">Order Online</a>
+          <p style="margin-top: 20px; font-size: 0.95rem; color: #aaa;" lang="ar" dir="rtl">تصفح قائمة كاثاري للكيك والحلويات، وتواصل مع الفرع للاستفسار عن الأصناف والأسعار وتفاصيل طلبك.</p>
         </div>
         <div>
           <iframe
